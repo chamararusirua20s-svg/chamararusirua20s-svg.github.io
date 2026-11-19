@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1d" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="glow1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+    <filter id="blur1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="30" />
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg1)" />
+  <circle cx="200" cy="150" r="120" fill="#06b6d4" opacity="0.15" filter="url(#blur1)" />
+  <circle cx="600" cy="350" r="140" fill="#8b5cf6" opacity="0.15" filter="url(#blur1)" />
+  <g opacity="0.1" stroke="#38bdf8" stroke-width="1">
+    <line x1="0" y1="100" x2="800" y2="100" />
+    <line x1="0" y1="200" x2="800" y2="200" />
+    <line x1="0" y1="300" x2="800" y2="300" />
+    <line x1="0" y1="400" x2="800" y2="400" />
+    <line x1="200" y1="0" x2="200" y2="500" />
+    <line x1="400" y1="0" x2="400" y2="500" />
+    <line x1="600" y1="0" x2="600" y2="500" />
+  </g>
+  <!-- Main Mockup Container -->
+  <rect x="80" y="60" width="640" height="380" rx="16" fill="#0b1120" stroke="#1e293b" stroke-width="2" />
+  <rect x="80" y="60" width="640" height="40" rx="16" fill="#131d35" />
+  <rect x="80" y="85" width="640" height="15" fill="#131d35" />
+  <circle cx="110" cy="80" r="5" fill="#ef4444" />
+  <circle cx="125" cy="80" r="5" fill="#f59e0b" />
+  <circle cx="140" cy="80" r="5" fill="#10b981" />
+  <rect x="170" y="70" width="280" height="20" rx="6" fill="#0f172a" />
+  <!-- AI Shopping Interface Elements -->
+  <rect x="110" y="130" width="160" height="270" rx="10" fill="#15203b" stroke="#25355a" stroke-width="1" />
+  <circle cx="190" cy="180" r="32" fill="#06b6d4" opacity="0.2" />
+  <path d="M175 180 L185 190 L205 170" stroke="#22d3ee" stroke-width="3" fill="none" stroke-linecap="round" />
+  <rect x="130" y="230" width="120" height="12" rx="4" fill="#38bdf8" opacity="0.8" />
+  <rect x="140" y="252" width="100" height="8" rx="4" fill="#94a3b8" opacity="0.5" />
+  <rect x="130" y="290" width="120" height="28" rx="6" fill="url(#glow1)" opacity="0.9" />
+  <text x="190" y="309" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11" fill="#ffffff" text-anchor="middle">AI Smart Pick</text>
+
+  <rect x="300" y="130" width="390" height="125" rx="10" fill="#15203b" stroke="#25355a" stroke-width="1" />
+  <text x="330" y="165" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="16" fill="#f8fafc">AI-Powered E-Commerce</text>
+  <text x="330" y="190" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" fill="#94a3b8">Sentiment Analysis • Recommendation Engine • Secure Payments</text>
+  <rect x="330" y="210" width="110" height="24" rx="12" fill="#06b6d4" opacity="0.2" />
+  <text x="385" y="226" font-family="'JetBrains Mono', monospace" font-size="10" fill="#22d3ee" text-anchor="middle">98.4% Match</text>
+  <rect x="450" y="210" width="100" height="24" rx="12" fill="#8b5cf6" opacity="0.2" />
+  <text x="500" y="226" font-family="'JetBrains Mono', monospace" font-size="10" fill="#c084fc" text-anchor="middle">Sentiment AI</text>
+
+  <rect x="300" y="275" width="185" height="125" rx="10" fill="#15203b" stroke="#25355a" stroke-width="1" />
+  <rect x="505" y="275" width="185" height="125" rx="10" fill="#15203b" stroke="#25355a" stroke-width="1" />
+  <text x="392" y="340" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" fill="#38bdf8" text-anchor="middle">JWT Auth & Cart</text>
+  <text x="597" y="340" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" fill="#a78bfa" text-anchor="middle">REST APIs & DB</text>
+</svg>

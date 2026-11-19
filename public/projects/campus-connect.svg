@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1320" />
+      <stop offset="50%" stop-color="#111c30" />
+      <stop offset="100%" stop-color="#0e172a" />
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg3)" />
+  <circle cx="200" cy="180" r="140" fill="#10b981" opacity="0.12" filter="blur(30px)" />
+  <circle cx="650" cy="300" r="150" fill="#3b82f6" opacity="0.12" filter="blur(30px)" />
+
+  <rect x="70" y="55" width="660" height="390" rx="14" fill="#0d1829" stroke="#1e293b" stroke-width="2" />
+  <rect x="70" y="55" width="660" height="42" rx="14" fill="#14233c" />
+  <rect x="70" y="80" width="660" height="17" fill="#14233c" />
+  <circle cx="98" cy="76" r="5" fill="#ef4444" />
+  <circle cx="114" cy="76" r="5" fill="#f59e0b" />
+  <circle cx="130" cy="76" r="5" fill="#10b981" />
+  <text x="160" y="81" font-family="'JetBrains Mono', monospace" font-size="11" fill="#94a3b8">campus-connect.local / collaborate</text>
+
+  <!-- Live Feed and Notification Hub -->
+  <rect x="100" y="120" width="360" height="295" rx="10" fill="#111f36" stroke="#1e2d4d" stroke-width="1" />
+  <text x="125" y="155" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="16" fill="#f8fafc">Campus Connect Platform</text>
+  <text x="125" y="178" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" fill="#94a3b8">Real-Time Academic Collaboration</text>
+  
+  <!-- Message cards -->
+  <rect x="120" y="198" width="320" height="58" rx="8" fill="#172b4c" />
+  <circle cx="145" cy="227" r="14" fill="#10b981" opacity="0.25" />
+  <text x="145" y="232" font-size="14" text-anchor="middle">⚡</text>
+  <text x="172" y="220" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11" fill="#e2e8f0">Socket.IO Live Notification</text>
+  <text x="172" y="238" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" fill="#94a3b8">Study group session confirmed for 3:00 PM</text>
+
+  <rect x="120" y="268" width="320" height="58" rx="8" fill="#172b4c" />
+  <circle cx="145" cy="297" r="14" fill="#3b82f6" opacity="0.25" />
+  <text x="145" y="302" font-size="14" text-anchor="middle">✉</text>
+  <text x="172" y="290" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11" fill="#e2e8f0">Nodemailer Automated Alert</text>
+  <text x="172" y="308" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" fill="#94a3b8">Email alert delivered: Project milestone update</text>
+
+  <rect x="120" y="338" width="320" height="58" rx="8" fill="#172b4c" />
+  <circle cx="145" cy="367" r="14" fill="#a855f7" opacity="0.25" />
+  <text x="145" y="372" font-size="14" text-anchor="middle">📁</text>
+  <text x="172" y="360" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="11" fill="#e2e8f0">Multer File Upload & Sync</text>
+  <text x="172" y="378" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" fill="#94a3b8">Lecture resource notes uploaded securely</text>
+
+  <!-- Right Side Personal Contribution Highlight -->
+  <rect x="480" y="120" width="220" height="295" rx="10" fill="#111f36" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="4 4" />
+  <rect x="500" y="140" width="130" height="22" rx="11" fill="#06b6d4" opacity="0.2" />
+  <text x="565" y="155" font-family="'JetBrains Mono', monospace" font-size="10" fill="#22d3ee" text-anchor="middle">Core Contribution</text>
+  <text x="500" y="188" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="14" fill="#38bdf8">Notification Management</text>
+  <text x="500" y="215" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#cbd5e1">Implemented end-to-end real-time alerts via Socket.IO websocket streams and Nodemailer SMTP delivery pipelines.</text>
+  
+  <line x1="500" y1="260" x2="680" y2="260" stroke="#1e2d4d" />
+  
+  <text x="500" y="285" font-family="'JetBrains Mono', monospace" font-size="10" fill="#94a3b8">Technologies:</text>
+  <text x="500" y="305" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#e2e8f0">• Socket.IO WebSockets</text>
+  <text x="500" y="325" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#e2e8f0">• Nodemailer Integration</text>
+  <text x="500" y="345" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#e2e8f0">• Google OAuth 2.0 Auth</text>
+  <text x="500" y="365" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#e2e8f0">• MERN Stack Architecture</text>
+</svg>

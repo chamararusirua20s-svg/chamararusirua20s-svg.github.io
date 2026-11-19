@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a101f" />
+      <stop offset="50%" stop-color="#121a2f" />
+      <stop offset="100%" stop-color="#191533" />
+    </linearGradient>
+    <linearGradient id="accentPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg7)" />
+  <circle cx="240" cy="250" r="170" fill="#8b5cf6" opacity="0.12" filter="blur(35px)" />
+  <circle cx="620" cy="220" r="160" fill="#06b6d4" opacity="0.1" filter="blur(35px)" />
+
+  <!-- Mobile Frame -->
+  <rect x="110" y="40" width="220" height="420" rx="32" fill="#0c121e" stroke="#253554" stroke-width="3" />
+  <rect x="120" y="52" width="200" height="396" rx="24" fill="#11192a" />
+  <circle cx="220" cy="65" r="4" fill="#070c14" />
+
+  <!-- Header -->
+  <text x="220" y="98" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="15" fill="#a78bfa" text-anchor="middle">🧹 ChoreHub</text>
+  <text x="220" y="114" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" fill="#94a3b8" text-anchor="middle">Household Chore Management</text>
+
+  <!-- Progress Analytics Card (Chamara's module) -->
+  <rect x="132" y="130" width="176" height="85" rx="8" fill="#17243c" />
+  <text x="144" y="152" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11" fill="#f8fafc">Progress Analytics</text>
+  <rect x="144" y="165" width="152" height="10" rx="5" fill="#0f172a" />
+  <rect x="144" y="165" width="125" height="10" rx="5" fill="url(#accentPurple)" />
+  <text x="144" y="195" font-family="'JetBrains Mono', monospace" font-size="9" fill="#38bdf8">Weekly Chores: 82% Completed</text>
+
+  <!-- Notifications & Reminders (Chamara's module) -->
+  <rect x="132" y="225" width="176" height="60" rx="8" fill="#17243c" />
+  <text x="144" y="247" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="10" fill="#34d399">🔔 Reminders & Alerts</text>
+  <text x="144" y="265" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" fill="#cbd5e1">Dishwashing rotation today at 7 PM</text>
+
+  <!-- Customizable Settings -->
+  <rect x="132" y="295" width="176" height="52" rx="8" fill="#17243c" />
+  <text x="144" y="317" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="10" fill="#a78bfa">⚙ Customizable Settings</text>
+  <text x="144" y="333" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.5" fill="#94a3b8">Announcement & reminder CRUD</text>
+
+  <!-- Right Details Overview -->
+  <g transform="translate(380, 75)">
+    <rect x="0" y="0" width="130" height="24" rx="12" fill="#8b5cf6" opacity="0.2" />
+    <text x="65" y="16" font-family="'JetBrains Mono', monospace" font-size="10" fill="#c084fc" text-anchor="middle">Personal Contribution</text>
+    
+    <text x="0" y="55" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="22" fill="#f8fafc">ChoreHub Mobile System</text>
+    <text x="0" y="80" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" fill="#94a3b8">Household Chore Management Mobile App</text>
+
+    <rect x="0" y="105" width="370" height="135" rx="10" fill="#141f36" stroke="#223354" stroke-width="1" />
+    <text x="20" y="135" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="13" fill="#38bdf8">Module: Progress, Notifications & Settings</text>
+    <text x="20" y="160" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#cbd5e1">• Progress analytics and task completion insights</text>
+    <text x="20" y="182" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#cbd5e1">• Notification management with real-time push events</text>
+    <text x="20" y="204" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#cbd5e1">• CRUD operations for household reminders & announcements</text>
+    <text x="20" y="226" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" fill="#cbd5e1">• Configurable user preferences and account settings</text>
+
+    <rect x="0" y="255" width="370" height="75" rx="10" fill="#141f36" stroke="#223354" stroke-width="1" />
+    <text x="20" y="285" font-family="'JetBrains Mono', monospace" font-size="11" fill="#10b981">React Native • Expo Mobile Workflow</text>
+    <text x="20" y="310" font-family="'JetBrains Mono', monospace" font-size="11" fill="#94a3b8">Backend: Node.js • Express.js • PostgreSQL</text>
+  </g>
+</svg>
