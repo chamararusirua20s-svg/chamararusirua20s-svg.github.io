@@ -11,6 +11,7 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { CVModal } from './components/CVModal';
 import { ProjectModal } from './components/ProjectModal';
+import { AmbientGlow } from './components/AmbientGlow';
 import { ProjectItem } from './types';
 import { personalInfo } from './data/portfolioData';
 
@@ -26,7 +27,6 @@ export const App: React.FC = () => {
         if (res.ok && res.headers.get('content-type')?.includes('pdf')) {
           setCvExists(true);
         } else {
-          // If response is index.html (SPA fallback) or 404, file doesn't exist
           setCvExists(false);
         }
       })
@@ -35,7 +35,10 @@ export const App: React.FC = () => {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-[#06080e] text-slate-100 transition-colors duration-300 light:bg-[#f8fafc] light:text-slate-900 bg-grid-pattern relative">
+      <div className="min-h-screen bg-[#06080e] text-slate-100 transition-colors duration-300 light:bg-[#f8fafc] light:text-slate-900 bg-grid-pattern relative selection:bg-cyan-500/30 selection:text-cyan-200">
+        {/* Ambient desktop cursor glow & soft background lighting */}
+        <AmbientGlow />
+
         {/* Navigation */}
         <Navbar onOpenCV={() => setIsCVModalOpen(true)} />
 

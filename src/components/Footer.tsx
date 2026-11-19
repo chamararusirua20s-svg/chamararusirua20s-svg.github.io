@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
@@ -11,7 +12,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-white/10 bg-[#06080e] light:bg-slate-100 light:border-slate-200 py-12 relative">
+    <footer className="border-t border-white/10 bg-[#06080e] light:bg-slate-100 light:border-slate-200 py-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Brand Info */}
@@ -31,42 +32,47 @@ export const Footer: React.FC = () => {
 
           {/* Social Links */}
           <div className="flex items-center gap-3">
-            <a
+            <motion.a
               href={personalInfo.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/30 transition-all light:border-slate-300 light:text-slate-700 light:hover:text-cyan-600"
+              whileHover={{ y: -3, scale: 1.05 }}
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/30 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] transition-colors light:border-slate-300 light:text-slate-700 light:hover:text-cyan-600"
             >
               <Github className="h-4 w-4" />
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href={personalInfo.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-blue-400 hover:border-blue-500/30 transition-all light:border-slate-300 light:text-slate-700 light:hover:text-blue-600"
+              whileHover={{ y: -3, scale: 1.05 }}
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-blue-400 hover:border-blue-500/30 hover:shadow-[0_0_12px_rgba(59,130,246,0.25)] transition-colors light:border-slate-300 light:text-slate-700 light:hover:text-blue-600"
             >
               <Linkedin className="h-4 w-4" />
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href={`mailto:${personalInfo.email}`}
               aria-label="Email address"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-violet-400 hover:border-violet-500/30 transition-all light:border-slate-300 light:text-slate-700 light:hover:text-violet-600"
+              whileHover={{ y: -3, scale: 1.05 }}
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-violet-400 hover:border-violet-500/30 hover:shadow-[0_0_12px_rgba(139,92,246,0.25)] transition-colors light:border-slate-300 light:text-slate-700 light:hover:text-violet-600"
             >
               <Mail className="h-4 w-4" />
-            </a>
+            </motion.a>
           </div>
 
           {/* Back to top button */}
-          <button
+          <motion.button
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-colors light:border-slate-200 light:text-slate-700"
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 hover:border-cyan-500/40 transition-colors light:border-slate-200 light:text-slate-700 shadow-sm"
           >
             <span>Back to top</span>
-            <ArrowUp className="h-3.5 w-3.5" />
-          </button>
+            <ArrowUp className="h-3.5 w-3.5 text-cyan-400" />
+          </motion.button>
         </div>
 
         {/* Copyright notice */}
@@ -74,7 +80,7 @@ export const Footer: React.FC = () => {
           <span>
             © {new Date().getFullYear()} {personalInfo.displayName}. All rights reserved.
           </span>
-          <span className="flex items-center gap-1 text-[11px]">
+          <span className="flex items-center gap-1 text-[11px] font-mono">
             Crafted for Software Engineering & Full-Stack Internships
           </span>
         </div>
