@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
+import { useLenis } from './hooks/useLenis';
+import { Preloader } from './components/Preloader';
+import { CustomCursor } from './components/CustomCursor';
+import { AmbientGlow } from './components/AmbientGlow';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -11,16 +15,19 @@ import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { CVModal } from './components/CVModal';
 import { ProjectModal } from './components/ProjectModal';
-import { AmbientGlow } from './components/AmbientGlow';
 import { ProjectItem } from './types';
 import { personalInfo } from './data/portfolioData';
 
 export const App: React.FC = () => {
+  // Initialize Lenis smooth scroll
+  useLenis();
+
+  const [isPreloaderDone, setIsPreloaderDone] = useState(false);
   const [isCVModalOpen, setIsCVModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [cvExists, setCvExists] = useState(false);
 
-  // Check if CV PDF file exists in public/
+  // Check if verified CV PDF exists in public/
   useEffect(() => {
     fetch(personalInfo.cvFileName, { method: 'HEAD' })
       .then((res) => {
@@ -35,15 +42,21 @@ export const App: React.FC = () => {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-[#06080e] text-slate-100 transition-colors duration-300 light:bg-[#f8fafc] light:text-slate-900 bg-grid-pattern relative selection:bg-cyan-500/30 selection:text-cyan-200">
-        {/* Ambient desktop cursor glow & soft background lighting */}
+      {/* Intro Preloader Curtain Animation */}
+      <Preloader onComplete={() => setIsPreloaderDone(true)} />
+
+      {/* Interactive Custom Spring Cursor */}
+      <CustomCursor />
+
+      <div className="min-h-screen bg-[#04060a] text-slate-100 transition-colors duration-300 light:bg-[#f8fafc] light:text-slate-900 bg-grid-pattern relative selection:bg-[#00F0FF]/30 selection:text-[#00F0FF]">
+        {/* Soft Ambient Background Lighting */}
         <AmbientGlow />
 
-        {/* Navigation */}
+        {/* Dynamic Sticky Navbar */}
         <Navbar onOpenCV={() => setIsCVModalOpen(true)} />
 
-        {/* Main Content Sections */}
-        <main>
+        {/* Main Editorial Story Sections */}
+        <main className={`transition-opacity duration-700 ${isPreloaderDone ? 'opacity-100' : 'opacity-0'}`}>
           <Hero onOpenCV={() => setIsCVModalOpen(true)} />
           <About />
           <Skills />
@@ -53,7 +66,7 @@ export const App: React.FC = () => {
           <Contact />
         </main>
 
-        {/* Footer */}
+        {/* Minimal Footer */}
         <Footer />
 
         {/* Interactive Modals */}
