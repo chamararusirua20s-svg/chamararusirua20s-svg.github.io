@@ -50,9 +50,10 @@ export interface ProjectItem {
 
 export interface SkillCategory {
   title: string;
+  description?: string;
   skills: string[];
   icon: string;
-  color: string;
+  color?: string;
 }
 
 export interface EducationItem {

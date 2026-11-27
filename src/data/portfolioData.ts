@@ -68,77 +68,52 @@ export const factualHighlights = [
 
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Programming",
-    color: "from-cyan-500 to-blue-600",
+    title: "Programming Languages",
+    description: "Core languages for enterprise, backend and app development",
     icon: "Code2",
-    skills: ["Java", "JavaScript", "Python", "C", "C++", "SQL", "PHP", "Kotlin"]
+    skills: ["Python", "Java", "C", "C++", "JavaScript", "Kotlin", "SQL", "PHP"]
   },
   {
-    title: "Frontend",
-    color: "from-blue-500 to-indigo-600",
-    icon: "Layout",
-    skills: [
-      "React.js",
-      "HTML5",
-      "CSS3",
-      "Tailwind CSS",
-      "Vite",
-      "GSAP",
-      "React Router DOM",
-      "React Native",
-      "Expo"
-    ]
+    title: "Frontend Development",
+    description: "Modern libraries, responsive design systems, and build tooling",
+    icon: "Monitor",
+    skills: ["React.js", "Tailwind CSS", "HTML5", "CSS3", "Vite", "Zustand", "GSAP"]
   },
   {
-    title: "Backend & Frameworks",
-    color: "from-indigo-500 to-purple-600",
+    title: "Backend Development",
+    description: "Server architectures, microservices, and secure RESTful APIs",
     icon: "Server",
-    skills: ["Node.js", "Express.js", "Spring Boot", "Java Servlets", "REST APIs"]
+    skills: ["Node.js", "Express.js", "Spring Boot", "Java Servlets", "REST APIs", "JWT", "Nodemailer"]
+  },
+  {
+    title: "Mobile App Development",
+    description: "Cross-platform and native mobile application engineering",
+    icon: "Smartphone",
+    skills: ["React Native", "Expo", "Android Studio", "Kotlin"]
   },
   {
     title: "Databases",
-    color: "from-purple-500 to-pink-600",
+    description: "Relational, document, and cloud persistence data stores",
     icon: "Database",
-    skills: ["MongoDB", "MySQL", "PostgreSQL"]
+    skills: ["MongoDB", "MySQL", "PostgreSQL", "Firebase"]
   },
   {
-    title: "Authentication & Security",
-    color: "from-cyan-500 to-teal-500",
+    title: "Software Testing & Quality Assurance",
+    description: "API validation, automated testing suites, and quality assurance",
     icon: "ShieldCheck",
-    skills: ["JWT", "OAuth2", "Spring Security", "Passport.js", "bcrypt.js"]
+    skills: ["Postman", "Unit Testing", "Jest", "API Testing"]
   },
   {
-    title: "Real-time & Notifications",
-    color: "from-amber-500 to-orange-600",
-    icon: "BellRing",
-    skills: ["Socket.IO", "Nodemailer", "Multer"]
-  },
-  {
-    title: "Tools & Platforms",
-    color: "from-emerald-500 to-teal-600",
+    title: "Development Tools & DevOps",
+    description: "Version control, build automation, containerization and IDEs",
     icon: "Wrench",
-    skills: [
-      "Docker",
-      "Git",
-      "GitHub",
-      "Postman",
-      "VS Code",
-      "Eclipse",
-      "Android Studio",
-      "Maven"
-    ]
+    skills: ["Git", "GitHub", "Docker", "VS Code", "Eclipse", "Maven"]
   },
   {
-    title: "Soft Skills",
-    color: "from-pink-500 to-rose-600",
-    icon: "Sparkles",
-    skills: ["Problem Solving", "Critical Thinking", "Team Collaboration"]
-  },
-  {
-    title: "Languages",
-    color: "from-teal-500 to-cyan-600",
-    icon: "Globe2",
-    skills: ["English", "Sinhala"]
+    title: "UI/UX Design",
+    description: "User experience prototyping, wireframing, and component systems",
+    icon: "Palette",
+    skills: ["Figma", "Responsive Design", "Wireframing"]
   }
 ];
 

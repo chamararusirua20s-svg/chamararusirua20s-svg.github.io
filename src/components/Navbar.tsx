@@ -104,9 +104,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
                   <span className="block font-bold text-sm tracking-tight text-[#0B1020] group-hover:text-[#4F46E5] transition-colors font-display">
                     Chamara Rusiru
                   </span>
-                  <span className="block text-[11px] font-mono text-[#5B6478]">
-                    SE Undergraduate • SLIIT
-                  </span>
                 </div>
               </NavLink>
             </MagneticButton>
@@ -150,16 +147,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
 
             {/* Action Buttons (No Theme Toggle) */}
             <div className="flex items-center gap-2 sm:gap-2.5">
-              {/* CV Button */}
-              <button
-                onClick={onOpenCV}
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold font-display rounded-full border border-indigo-200 bg-indigo-50/70 px-4 py-2 text-[#4F46E5] hover:bg-[#4F46E5] hover:text-white transition-all duration-300 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                data-cursor="CV"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>CV</span>
-              </button>
-
               {/* Let's Talk CTA */}
               <MagneticButton strength={0.3}>
                 <button

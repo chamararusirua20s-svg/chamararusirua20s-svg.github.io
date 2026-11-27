@@ -5,7 +5,6 @@ import {
   Sparkles,
   ArrowRight,
   GraduationCap,
-  MapPin,
   FolderGit2,
   Code2,
   Compass,
@@ -47,34 +46,15 @@ export const About: React.FC = () => {
           {/* Card 1: Photo Card (Span 4) */}
           <motion.div
             variants={fadeInUp}
-            className="md:col-span-5 lg:col-span-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm hover:shadow-card transition-all flex flex-col justify-between"
+            className="md:col-span-5 lg:col-span-4 rounded-3xl border border-slate-200/90 bg-white p-4 sm:p-5 shadow-sm hover:shadow-card transition-all flex flex-col"
           >
-            <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 mb-4 group">
+            <div className="relative w-full h-full min-h-[340px] sm:min-h-[420px] rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 group">
               <img
                 src="/profile.jpg"
                 alt={personalInfo.fullName}
                 loading="lazy"
                 className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
-
-              <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-md">
-                <span className="text-[10px] font-mono text-[#4F46E5] font-bold tracking-widest uppercase block">
-                  CANDIDATE PROFILE
-                </span>
-                <p className="text-xs font-bold font-display text-[#0B1020]">{personalInfo.fullName}</p>
-                <p className="text-[11px] text-[#5B6478]">SLIIT Specializing in IT (2023 – Present)</p>
-              </div>
-            </div>
-
-            <div className="flex items-center justify-between text-xs font-mono text-[#5B6478] px-1">
-              <span className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-[#4F46E5]" />
-                {personalInfo.location}
-              </span>
-              <span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200 font-semibold text-[10px]">
-                Available for Internships
-              </span>
             </div>
           </motion.div>
 
