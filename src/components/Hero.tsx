@@ -215,13 +215,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
                   <span>Download CV</span>
                 </button>
               </MagneticButton>
-
-              <button
-                onClick={() => navigate('/contact')}
-                className="inline-flex items-center gap-1.5 rounded-full px-5 py-3.5 font-bold text-xs text-[#5B6478] hover:text-[#0B1020] hover:bg-slate-100/80 transition-colors"
-              >
-                <span>Contact Me</span>
-              </button>
             </motion.div>
 
             {/* Social Links */}
@@ -289,16 +282,16 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
                 transformStyle: 'preserve-3d',
               }}
               variants={fadeInUp}
-              className="relative w-72 sm:w-80 md:w-96 aspect-square cursor-pointer"
+              className="relative w-64 sm:w-72 md:w-80 lg:w-[340px] aspect-[4/5] cursor-pointer"
               data-cursor="RUSIRU"
             >
               {/* Outer decorative orbit rings */}
               <div
-                className="absolute inset-0 rounded-full border border-indigo-200/60 animate-spin pointer-events-none"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[108%] aspect-square rounded-full border border-indigo-200/60 animate-spin pointer-events-none"
                 style={{ animationDuration: '36s' }}
               />
               <div
-                className="absolute -inset-4 rounded-full border border-cyan-200/60 animate-spin pointer-events-none"
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[118%] aspect-square rounded-full border border-cyan-200/60 animate-spin pointer-events-none"
                 style={{ animationDuration: '52s', animationDirection: 'reverse' }}
               />
 
@@ -309,14 +302,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
                 className="w-full h-full relative"
               >
                 <div className="absolute inset-2 rounded-[32px] sm:rounded-[38px] bg-gradient-to-tr from-[#4F46E5] via-indigo-500 to-[#06B6D4] p-[3px] shadow-[0_20px_50px_rgba(79,70,229,0.15)]">
-                  <div className="w-full h-full rounded-[29px] sm:rounded-[35px] overflow-hidden bg-white relative flex items-center justify-center shadow-inner">
+                  <div className="w-full h-full rounded-[29px] sm:rounded-[35px] overflow-hidden bg-slate-900 relative flex items-center justify-center shadow-inner">
                     {!imageError ? (
                       <img
-                        src="/profile.jpg"
+                        src="/hero-portrait.jpg"
                         alt={personalInfo.fullName}
                         loading="lazy"
                         onError={() => setImageError(true)}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        style={{ objectPosition: '54% 32%' }}
                       />
                     ) : (
                       <div className="flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-indigo-50 to-white w-full h-full">
@@ -327,40 +321,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCV }) => {
                         <span className="text-xs text-[#5B6478] mt-0.5 font-mono">Full Stack Developer</span>
                       </div>
                     )}
-
-                    {/* Gradient Overlay at bottom of photo */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-transparent to-transparent pointer-events-none" />
-
-                    {/* Name Card on photo */}
-                    <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 p-3 text-left shadow-lg">
-                      <p className="text-xs font-bold text-[#0B1020] leading-tight font-display">
-                        Chamara Rusiru Saumya
-                      </p>
-                      <p className="text-[11px] text-[#4F46E5] font-mono font-medium">
-                        BSc (Hons) in IT • SLIIT Undergraduate
-                      </p>
-                    </div>
                   </div>
                 </div>
-
-                {/* Floating Tech Chips */}
-                <motion.div
-                  animate={{ y: [-4, 6, -4] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute -top-3 -right-3 rounded-2xl bg-white/95 border border-slate-200/90 px-3.5 py-1.5 shadow-lg shadow-indigo-500/10 backdrop-blur-md flex items-center gap-2"
-                >
-                  <div className="h-2 w-2 rounded-full bg-[#06B6D4] animate-pulse" />
-                  <span className="text-xs font-mono font-bold text-[#0B1020]">React & MERN</span>
-                </motion.div>
-
-                <motion.div
-                  animate={{ y: [6, -4, 6] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute -bottom-2 -left-3 rounded-2xl bg-white/95 border border-slate-200/90 px-3.5 py-1.5 shadow-lg shadow-indigo-500/10 backdrop-blur-md flex items-center gap-2"
-                >
-                  <div className="h-2 w-2 rounded-full bg-[#4F46E5] animate-pulse" />
-                  <span className="text-xs font-mono font-bold text-[#0B1020]">Spring Boot & Kotlin</span>
-                </motion.div>
               </motion.div>
             </motion.div>
           </div>
