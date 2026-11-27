@@ -10,6 +10,7 @@ import {
 import { projectsData } from '../data/portfolioData';
 import { ProjectItem, ProjectCategory } from '../types';
 import { staggerContainer, fadeInUp } from '../utils/motion';
+import { TechBadge } from './TechBrandIcons';
 
 interface ProjectsProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -74,7 +75,7 @@ const ProjectCard: React.FC<{
         rotateY,
         transformStyle: 'preserve-3d',
       }}
-      className="group relative flex flex-col rounded-3xl border border-white/10 bg-[#0c1220]/85 light:bg-white light:border-slate-200 overflow-hidden backdrop-blur-md transition-colors hover:border-[#00F0FF]/40 hover:shadow-[0_15px_35px_rgba(0,240,255,0.15)] cursor-pointer"
+      className="group relative flex flex-col rounded-3xl border border-white/10 bg-[#0c1220]/85 light:bg-white light:border-slate-200 overflow-hidden backdrop-blur-md transition-all duration-300 hover:border-[#00F0FF]/50 hover:shadow-[0_12px_40px_rgba(0,240,255,0.22)] cursor-pointer"
       data-cursor="CASE STUDY"
       onClick={onSelect}
     >
@@ -85,34 +86,47 @@ const ProjectCard: React.FC<{
           background: useTransform(
             [spotX, spotY],
             ([x, y]) =>
-              `radial-gradient(350px circle at ${x}px ${y}px, rgba(0,240,255,0.12), transparent 80%)`
+              `radial-gradient(350px circle at ${x}px ${y}px, rgba(0,240,255,0.15), transparent 80%)`
           ),
         }}
       />
 
-      {/* Visual Image Banner */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-slate-950/70 border-b border-white/5 light:border-slate-100">
+      {/* Visual Image Banner with 16:9 aspect ratio and rounded top */}
+      <div className="relative aspect-video w-full overflow-hidden bg-slate-950/80 border-b border-white/10 light:border-slate-100 rounded-t-3xl">
         <img
           src={project.image}
           alt={project.title}
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1220] via-transparent to-transparent opacity-85" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1220] via-transparent to-transparent opacity-80" />
 
         {/* Category & Badge */}
-        <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 z-10">
-          <span className="rounded-full bg-slate-950/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-semibold text-[#00F0FF] border border-[#00F0FF]/30">
-            {project.category}
-          </span>
-          <span className="rounded-full bg-slate-950/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-semibold text-purple-300 border border-purple-500/30">
-            {project.typeBadge}
-          </span>
+        <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 z-10 max-w-[85%]">
+          {project.categories && project.categories.length > 0 ? (
+            project.categories.map((cat) => (
+              <span
+                key={cat}
+                className="rounded-full bg-slate-950/90 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono font-semibold text-[#00F0FF] border border-[#00F0FF]/30 shadow-sm"
+              >
+                {cat}
+              </span>
+            ))
+          ) : (
+            <>
+              <span className="rounded-full bg-slate-950/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-semibold text-[#00F0FF] border border-[#00F0FF]/30">
+                {project.category}
+              </span>
+              <span className="rounded-full bg-slate-950/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-semibold text-purple-300 border border-purple-500/30">
+                {project.typeBadge}
+              </span>
+            </>
+          )}
         </div>
 
         {/* Quick Expand hover trigger */}
         <div className="absolute bottom-3.5 right-3.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
-          <span className="inline-flex items-center gap-1 rounded-xl bg-[#00F0FF] text-slate-950 px-3 py-1 text-[11px] font-bold font-display shadow-md shadow-[#00F0FF]/30">
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#00F0FF] text-slate-950 px-3.5 py-1.5 text-[11px] font-bold font-display shadow-md shadow-[#00F0FF]/40">
             <span>Case Study</span>
             <ArrowRight className="h-3 w-3" />
           </span>
@@ -133,7 +147,7 @@ const ProjectCard: React.FC<{
 
         {/* Personal Contribution callout */}
         {project.personalContribution && (
-          <div className="mb-4 rounded-xl border border-[#00F0FF]/20 bg-[#00F0FF]/5 p-3 text-xs text-cyan-200/90 leading-snug">
+          <div className="mb-4 rounded-xl border border-[#00F0FF]/25 bg-[#00F0FF]/5 p-3.5 text-xs text-cyan-200/90 leading-snug shadow-sm">
             <div className="flex items-center gap-1.5 font-semibold text-[#00F0FF] mb-1 font-mono">
               <Award className="h-3.5 w-3.5 shrink-0" />
               <span>Chamara's Key Contribution:</span>
@@ -142,19 +156,14 @@ const ProjectCard: React.FC<{
           </div>
         )}
 
-        {/* Technologies Badges */}
+        {/* Technologies Badges with Brand Icons */}
         <div className="mt-auto pt-4 border-t border-white/5 light:border-slate-100">
           <div className="flex flex-wrap gap-1.5 mb-5">
             {project.technologies.slice(0, 4).map((tech) => (
-              <span
-                key={tech}
-                className="rounded-lg bg-white/5 light:bg-slate-100 px-2.5 py-1 text-[10px] font-mono text-slate-300 light:text-slate-700 border border-white/5"
-              >
-                {tech}
-              </span>
+              <TechBadge key={tech} tech={tech} size="sm" />
             ))}
             {project.technologies.length > 4 && (
-              <span className="rounded-lg bg-white/5 light:bg-slate-100 px-2 py-1 text-[10px] font-mono text-[#00F0FF]">
+              <span className="inline-flex items-center rounded-lg bg-white/5 light:bg-slate-100 px-2.5 py-1 text-[10px] font-mono font-medium text-[#00F0FF] border border-white/10">
                 +{project.technologies.length - 4} more
               </span>
             )}
@@ -167,10 +176,10 @@ const ProjectCard: React.FC<{
                 e.stopPropagation();
                 onSelect();
               }}
-              className="inline-flex items-center gap-1.5 text-xs font-bold font-display text-[#00F0FF] hover:text-cyan-300 transition-colors focus:outline-none"
+              className="inline-flex items-center gap-1.5 text-xs font-bold font-display text-[#00F0FF] hover:text-cyan-300 transition-colors focus:outline-none group/btn"
             >
-              <Info className="h-3.5 w-3.5" />
-              <span>Full Case Study</span>
+              <Info className="h-3.5 w-3.5 group-hover/btn:scale-110 transition-transform" />
+              <span className="underline decoration-[#00F0FF]/40 group-hover/btn:decoration-[#00F0FF]">Full Case Study</span>
             </button>
 
             {project.githubUrl && (
@@ -179,7 +188,7 @@ const ProjectCard: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium font-mono text-slate-300 hover:text-white hover:bg-white/10 hover:border-[#00F0FF]/30 transition-all"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium font-mono text-slate-300 hover:text-white hover:bg-white/10 hover:border-[#00F0FF]/40 transition-all shadow-sm"
                 aria-label={`View ${project.title} on GitHub`}
                 data-cursor="CODE"
               >

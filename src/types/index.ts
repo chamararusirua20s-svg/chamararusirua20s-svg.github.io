@@ -1,9 +1,33 @@
 export type ProjectCategory = 'All' | 'Full Stack' | 'Web' | 'Mobile';
 
+export interface ProjectFeatureDetail {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+export interface ProjectScreenshot {
+  url: string;
+  title: string;
+  caption: string;
+}
+
+export interface ProjectChallenge {
+  challenge: string;
+  solution: string;
+}
+
+export interface ProjectArchitectureLayer {
+  title: string;
+  description: string;
+  components: string[];
+}
+
 export interface ProjectItem {
   id: string;
   title: string;
   category: 'Full Stack' | 'Web' | 'Mobile';
+  categories?: string[];
   shortDescription: string;
   fullDescription: string;
   personalContribution?: string;
@@ -14,6 +38,14 @@ export interface ProjectItem {
   liveUrl?: string;
   featured?: boolean;
   typeBadge: 'Academic Project' | 'Collaborative System' | 'Personal Project';
+  // Enhanced Case Study fields
+  problemStatement?: string;
+  proposedSolution?: string;
+  myRoleAndContributions?: string[];
+  verifiedFeatures?: ProjectFeatureDetail[];
+  systemArchitecture?: ProjectArchitectureLayer[];
+  screenshots?: ProjectScreenshot[];
+  challengesAndSolutions?: ProjectChallenge[];
 }
 
 export interface SkillCategory {
