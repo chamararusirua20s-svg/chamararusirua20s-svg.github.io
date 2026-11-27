@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=3840, height=2160, initial-scale=1.0">
+  <title>Saumya Stores - 4K Project Showcase Presentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 3840px;
+      height: 2160px;
+      overflow: hidden;
+      background-color: #020d07;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #ffffff;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient Luxury Emerald Lighting & Gradients */
+    .ambient-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 62% 48%, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.09) 32%, transparent 62%),
+        radial-gradient(circle at 16% 22%, rgba(52, 211, 153, 0.16) 0%, rgba(4, 120, 87, 0.06) 38%, transparent 60%),
+        radial-gradient(circle at 86% 76%, rgba(16, 185, 129, 0.15) 0%, transparent 52%),
+        radial-gradient(circle at 22% 86%, rgba(6, 78, 59, 0.24) 0%, transparent 58%),
+        radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        linear-gradient(135deg, #010804 0%, #031c10 45%, #010905 100%);
+      z-index: 1;
+    }
+
+    /* Subtle Geometric Grid & Orbital Rings */
+    .grid-mesh {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(52, 211, 153, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(52, 211, 153, 0.035) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse at 50% 50%, black 45%, transparent 88%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 45%, transparent 88%);
+      z-index: 2;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(52, 211, 153, 0.08);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ring-1 {
+      width: 1700px;
+      height: 1700px;
+      top: -260px;
+      left: 1350px;
+    }
+    .ring-2 {
+      width: 2500px;
+      height: 2500px;
+      top: -660px;
+      left: 950px;
+      border-color: rgba(52, 211, 153, 0.04);
+    }
+    .ring-3 {
+      width: 1200px;
+      height: 1200px;
+      bottom: -400px;
+      left: -200px;
+      border-color: rgba(52, 211, 153, 0.05);
+    }
+
+    /* Top Global Header Bar */
+    .header-bar {
+      position: absolute;
+      top: 50px;
+      left: 90px;
+      right: 90px;
+      height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      padding: 0 44px;
+      background: rgba(5, 28, 17, 0.65);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .header-logo {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 14px rgba(16, 185, 129, 0.35));
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .header-subtag {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-center-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 28px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 999px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #a7f3d0;
+      text-transform: uppercase;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.2);
+    }
+
+    .pulse-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 16px #10b981, 0 0 26px #10b981;
+    }
+
+    .header-tech-stack {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tech-chip {
+      padding: 9px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #e2e8f0;
+      letter-spacing: 0.6px;
+    }
+
+    .tech-chip.highlight {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    /* Left Hero / Story Section */
+    .hero-content {
+      position: absolute;
+      top: 190px;
+      left: 90px;
+      width: 950px;
+      z-index: 40;
+    }
+
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #34d399;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 22px rgba(16, 185, 129, 0.18);
+    }
+
+    .main-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 92px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -2px;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .title-gradient {
+      background: linear-gradient(135deg, #ffffff 25%, #34d399 75%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .supporting-text {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #a7f3d0;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      font-size: 27px;
+      font-weight: 500;
+      font-style: italic;
+      color: #94a3b8;
+      margin-bottom: 26px;
+      letter-spacing: 0.2px;
+    }
+
+    .project-description {
+      font-size: 19.5px;
+      line-height: 1.65;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+      max-width: 900px;
+      border-left: 3.5px solid #10b981;
+      padding-left: 20px;
+    }
+
+    /* Core Features Matrix */
+    .features-heading {
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: #6ee7b7;
+      margin-bottom: 16px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-bottom: 34px;
+      max-width: 920px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 18px;
+      background: rgba(5, 26, 17, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(52, 211, 153, 0.22);
+      border-radius: 16px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #34d399;
+      flex-shrink: 0;
+    }
+
+    .feature-icon-box svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Author Attribution Badge */
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 28px;
+      background: rgba(2, 18, 10, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .author-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #10b981;
+      object-fit: cover;
+    }
+
+    .author-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .author-label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .author-name {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    /* Centerpiece: 16" Laptop Mockup (Live Storefront Homepage) */
+    .laptop-container {
+      position: absolute;
+      top: 410px;
+      left: 1100px;
+      width: 1600px;
+      z-index: 25;
+      filter: drop-shadow(0 45px 110px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 100px rgba(16, 185, 129, 0.25));
+    }
+
+    .laptop-display-frame {
+      width: 1600px;
+      height: 1000px;
+      background: #0d1310;
+      border: 16px solid #1a2420;
+      border-bottom: 26px solid #1a2420;
+      border-radius: 38px 38px 8px 8px;
+      position: relative;
+      box-shadow: 
+        inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+        inset 0 0 25px rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+    }
+
+    .laptop-notch {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      height: 25px;
+      background: #1a2420;
+      border-bottom-left-radius: 14px;
+      border-bottom-right-radius: 14px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .notch-camera {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #08110d;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .notch-sensor {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.7);
+    }
+
+    .laptop-screen-content {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .laptop-base {
+      width: 1880px;
+      height: 40px;
+      background: linear-gradient(to bottom, #2d3834 0%, #1a2420 50%, #0c120f 100%);
+      margin-left: -140px;
+      border-radius: 6px 6px 36px 36px;
+      position: relative;
+      box-shadow: 
+        0 20px 45px rgba(0, 0, 0, 0.95),
+        inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .laptop-base-notch {
+      width: 250px;
+      height: 11px;
+      background: #101613;
+      margin: 0 auto;
+      border-radius: 0 0 11px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: none;
+    }
+
+    .floating-live-pill {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(4, 28, 17, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 13px 32px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #6ee7b7;
+      letter-spacing: 0.6px;
+      box-shadow: 0 14px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(16, 185, 129, 0.35);
+      z-index: 35;
+    }
+
+    /* macOS Style Glassmorphic Browser Windows */
+    .mac-window {
+      position: absolute;
+      background: rgba(4, 24, 15, 0.88);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 
+        0 30px 85px -10px rgba(0, 0, 0, 0.8),
+        0 0 55px rgba(16, 185, 129, 0.14);
+    }
+
+    .mac-window-header {
+      height: 54px;
+      padding: 0 24px;
+      background: rgba(2, 16, 10, 0.96);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .traffic-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+    .traffic-red { background: #ff5f56; }
+    .traffic-yellow { background: #ffbd2e; }
+    .traffic-green { background: #27c93f; }
+
+    .window-title-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    .window-title-pill svg {
+      width: 14px;
+      height: 14px;
+      color: #34d399;
+    }
+
+    .window-title-right {
+      font-size: 14px;
+      font-weight: 700;
+      color: #6ee7b7;
+      letter-spacing: 0.5px;
+    }
+
+    .window-image-wrap {
+      width: 100%;
+      height: calc(100% - 54px);
+      overflow: hidden;
+      position: relative;
+      background: #020d07;
+    }
+
+    .window-screenshot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    /* Window 1: Admin Dashboard (Top-Right) */
+    .win-admin-dashboard {
+      top: 180px;
+      right: 90px;
+      width: 1040px;
+      height: 610px;
+      z-index: 15;
+    }
+
+    /* Window 2: Product Catalog & Filtering (Bottom-Right) */
+    .win-product-catalog {
+      bottom: 70px;
+      right: 90px;
+      width: 1040px;
+      height: 640px;
+      z-index: 30;
+    }
+
+    /* Window 3: Checkout Page (Bottom-Left) */
+    .win-checkout {
+      bottom: 70px;
+      left: 90px;
+      width: 950px;
+      height: 560px;
+      z-index: 30;
+    }
+
+    /* Window 4: Auth & OTP Verification (Bottom-Center) */
+    .win-auth-otp {
+      bottom: 70px;
+      left: 1080px;
+      width: 790px;
+      height: 510px;
+      z-index: 35;
+      display: flex;
+      gap: 16px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      overflow: visible;
+    }
+
+    .auth-subcard {
+      flex: 1;
+      height: 100%;
+      background: rgba(4, 24, 15, 0.92);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.75);
+      position: relative;
+    }
+
+    .otp-overlay-card {
+      position: absolute;
+      bottom: 25px;
+      right: -30px;
+      width: 440px;
+      height: 250px;
+      background: rgba(2, 18, 11, 0.96);
+      backdrop-filter: blur(26px);
+      -webkit-backdrop-filter: blur(26px);
+      border: 2px solid #10b981;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 45px rgba(16, 185, 129, 0.4);
+      z-index: 40;
+    }
+
+    /* Window 5: Product Inventory Management (Top Mid-Center) */
+    .win-inventory {
+      top: 180px;
+      left: 1100px;
+      width: 650px;
+      height: 350px;
+      z-index: 12;
+      opacity: 0.96;
+    }
+
+    /* Window 6: Interactive Shopping Cart Drawer (Mid-Right Floating Window) */
+    .win-cart-drawer {
+      top: 830px;
+      right: 120px;
+      width: 520px;
+      height: 440px;
+      z-index: 38;
+      border-color: rgba(52, 211, 153, 0.4);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Floating Feature Badges on Windows */
+    .card-floating-badge {
+      position: absolute;
+      background: rgba(2, 20, 12, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 10px 22px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      z-index: 40;
+    }
+
+    .badge-icon {
+      color: #34d399;
+      display: flex;
+      align-items: center;
+    }
+    .badge-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .badge-admin {
+      top: -18px;
+      right: 36px;
+      border-color: #10b981;
+    }
+
+    .badge-catalog {
+      top: -18px;
+      left: 36px;
+    }
+
+    .badge-checkout {
+      top: -18px;
+      left: 36px;
+    }
+
+    .badge-auth {
+      top: -18px;
+      left: 20px;
+    }
+
+    .badge-otp {
+      top: -16px;
+      right: 20px;
+      background: #064e3b;
+      border-color: #34d399;
+      color: #a7f3d0;
+    }
+
+    .badge-inventory {
+      top: -18px;
+      right: 24px;
+    }
+
+    .badge-cart {
+      top: -18px;
+      left: 24px;
+      border-color: #34d399;
+    }
+
+    /* Privacy Redaction / Info Overlay */
+    .redaction-bar {
+      position: absolute;
+      top: 155px;
+      left: 25px;
+      width: 320px;
+      height: 38px;
+      background: rgba(3, 24, 15, 0.95);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #a7f3d0;
+      letter-spacing: 1px;
+      z-index: 10;
+    }
+
+    /* Bottom Global Footer */
+    .footer-bar {
+      position: absolute;
+      bottom: 20px;
+      left: 90px;
+      right: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      font-size: 15px;
+      color: #64748b;
+      letter-spacing: 1px;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .footer-stat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .footer-stat span {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Luxury Emerald Lighting -->
+  <div class="ambient-bg"></div>
+  <div class="grid-mesh"></div>
+  <div class="orbital-ring ring-1"></div>
+  <div class="orbital-ring ring-2"></div>
+  <div class="orbital-ring ring-3"></div>
+
+  <!-- Top Global Header -->
+  <header class="header-bar">
+    <div class="header-left">
+      <img src="saumya_screenshots/saumya-stores-logo.png" alt="Saumya Stores Logo" class="header-logo">
+      <div class="header-divider"></div>
+      <div class="header-subtag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        Full-Stack Production System
+      </div>
+    </div>
+
+    <div class="header-center-pill">
+      <div class="pulse-dot"></div>
+      <span>Enterprise MERN Architecture</span>
+    </div>
+
+    <div class="header-tech-stack">
+      <span class="tech-chip highlight">React 18</span>
+      <span class="tech-chip highlight">Node.js</span>
+      <span class="tech-chip highlight">Express</span>
+      <span class="tech-chip highlight">MongoDB</span>
+      <span class="tech-chip">Tailwind CSS</span>
+      <span class="tech-chip">JWT Auth</span>
+      <span class="tech-chip">Email OTP</span>
+      <span class="tech-chip">REST APIs</span>
+    </div>
+  </header>
+
+  <!-- Left Hero Story & Feature Matrix -->
+  <div class="hero-content">
+    <div class="category-badge">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      Full-Stack Grocery E-Commerce
+    </div>
+
+    <h1 class="main-title">
+      SAUMYA <span class="title-gradient">STORES</span>
+    </h1>
+
+    <h2 class="supporting-text">Modern Grocery E-Commerce Platform</h2>
+
+    <p class="tagline">“A Smarter Way to Shop Everyday Essentials.”</p>
+
+    <p class="project-description">
+      An end-to-end grocery and fresh produce retail platform architected for Wellawaya, Sri Lanka. Features dynamic catalog filtering, atomic cart state, dual-fulfillment checkout (Same-Day Delivery & In-Store Pickup), secure JWT + Email OTP authentication, and a complete administrative back-office for inventory, metrics, and orders.
+    </p>
+
+    <div class="features-heading">Core System Capabilities</div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <span>User Authentication</span>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        </div>
+        <span>Email OTP Verification</span>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <span>Product Search & Filtering</span>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        </div>
+        <span>Shopping Cart & Checkout</span>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        </div>
+        <span>Delivery & Store Pickup</span>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+        </div>
+        <span>Admin Dashboard</span>
+      </div>
+
+      <div class="feature-item" style="grid-column: span 2;">
+        <div class="feature-icon-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+        </div>
+        <span>Product & Inventory Management</span>
+      </div>
+    </div>
+
+    <!-- Developer Attribution Badge -->
+    <div class="author-badge">
+      <img src="saumya_screenshots/chamara_portrait.jpg" alt="Chamara Rusiru Saumya" class="author-avatar" onerror="this.src='saumya_screenshots/logo.png'">
+      <div class="author-info">
+        <span class="author-label">Engineered & Developed By</span>
+        <span class="author-name">G.H. Chamara Rusiru Saumya · Full-Stack Developer</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Centerpiece: Realistic 16" Laptop Mockup (Live Storefront Homepage) -->
+  <div class="laptop-container">
+    <div class="floating-live-pill">
+      <div class="pulse-dot"></div>
+      <span>Main Storefront Centerpiece · Farm-Fresh Groceries</span>
+    </div>
+
+    <div class="laptop-display-frame">
+      <div class="laptop-notch">
+        <div class="notch-camera"></div>
+        <div class="notch-sensor"></div>
+      </div>
+      <img src="saumya_screenshots/hero_storefront.png" alt="Saumya Stores Storefront Homepage" class="laptop-screen-content">
+    </div>
+    <div class="laptop-base">
+      <div class="laptop-base-notch"></div>
+    </div>
+  </div>
+
+  <!-- Window 5: Product Inventory Management (Top Mid-Center Floating Card) -->
+  <div class="mac-window win-inventory">
+    <div class="card-floating-badge badge-inventory">
+      <div class="badge-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+      </div>
+      <span>Product & Inventory Management</span>
+    </div>
+
+    <div class="mac-window-header">
+      <div class="traffic-lights">
+        <div class="traffic-dot traffic-red"></div>
+        <div class="traffic-dot traffic-yellow"></div>
+        <div class="traffic-dot traffic-green"></div>
+      </div>
+      <div class="window-title-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+        saumyastores.lk/admin/products
+      </div>
+      <div class="window-title-right">Live Stock Control</div>
+    </div>
+    <div class="window-image-wrap">
+      <img src="saumya_screenshots/product_management.png" alt="Product Inventory Management" class="window-screenshot">
+    </div>
+  </div>
+
+  <!-- Window 1: Admin Dashboard (Top-Right) -->
+  <div class="mac-window win-admin-dashboard">
+    <div class="card-floating-badge badge-admin">
+      <div class="badge-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
+      </div>
+      <span>Admin Dashboard & Real-Time Analytics</span>
+    </div>
+
+    <div class="mac-window-header">
+      <div class="traffic-lights">
+        <div class="traffic-dot traffic-red"></div>
+        <div class="traffic-dot traffic-yellow"></div>
+        <div class="traffic-dot traffic-green"></div>
+      </div>
+      <div class="window-title-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
+        admin.saumyastores.lk/analytics
+      </div>
+      <div class="window-title-right">Sales & Revenue Metrics</div>
+    </div>
+    <div class="window-image-wrap">
+      <img src="saumya_screenshots/admin_dashboard.png" alt="Saumya Stores Admin Dashboard" class="window-screenshot">
+    </div>
+  </div>
+
+  <!-- Window 6: Shopping Cart Drawer (Mid-Right Floating Window) -->
+  <div class="mac-window win-cart-drawer">
+    <div class="card-floating-badge badge-cart">
+      <div class="badge-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+      </div>
+      <span>Slide-Over Shopping Cart</span>
+    </div>
+
+    <div class="mac-window-header">
+      <div class="traffic-lights">
+        <div class="traffic-dot traffic-red"></div>
+        <div class="traffic-dot traffic-yellow"></div>
+        <div class="traffic-dot traffic-green"></div>
+      </div>
+      <div class="window-title-pill">
+        cart (3 items)
+      </div>
+      <div class="window-title-right">Instant Checkout Sync</div>
+    </div>
+    <div class="window-image-wrap">
+      <img src="saumya_screenshots/shopping_cart.png" alt="Shopping Cart Drawer" class="window-screenshot" style="object-position: right 30%;">
+    </div>
+  </div>
+
+  <!-- Window 2: Product Catalog & Filtering (Bottom-Right) -->
+  <div class="mac-window win-product-catalog">
+    <div class="card-floating-badge badge-catalog">
+      <div class="badge-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      </div>
+      <span>Product Categories & Search Filtering</span>
+    </div>
+
+    <div class="mac-window-header">
+      <div class="traffic-lights">
+        <div class="traffic-dot traffic-red"></div>
+        <div class="traffic-dot traffic-yellow"></div>
+        <div class="traffic-dot traffic-green"></div>
+      </div>
+      <div class="window-title-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        saumyastores.lk/products?category=fruits
+      </div>
+      <div class="window-title-right">Dynamic Catalog</div>
+    </div>
+    <div class="window-image-wrap">
+      <img src="saumya_screenshots/product_catalog.png" alt="Product Categories and Listing" class="window-screenshot">
+    </div>
+  </div>
+
+  <!-- Window 3: Checkout Page (Bottom-Left) -->
+  <div class="mac-window win-checkout">
+    <div class="card-floating-badge badge-checkout">
+      <div class="badge-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+      </div>
+      <span>Checkout & Delivery / Pickup Logistics</span>
+    </div>
+
+    <div class="mac-window-header">
+      <div class="traffic-lights">
+        <div class="traffic-dot traffic-red"></div>
+        <div class="traffic-dot traffic-yellow"></div>
+        <div class="traffic-dot traffic-green"></div>
+      </div>
+      <div class="window-title-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        saumyastores.lk/checkout
+      </div>
+      <div class="window-title-right">Order Finalization</div>
+    </div>
+    <div class="window-image-wrap">
+      <img src="saumya_screenshots/checkout.png" alt="Checkout Page" class="window-screenshot">
+      <!-- Privacy protection overlay for address / phone section -->
+      <div class="redaction-bar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <span>PROTECTED USER ADDRESS DATA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window 4: Auth & OTP Verification Combo (Bottom Center) -->
+  <div class="win-auth-otp">
+    <!-- Sign In Card -->
+    <div class="auth-subcard">
+      <div class="card-floating-badge badge-auth">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+        </div>
+        <span>User Authentication</span>
+      </div>
+
+      <div class="mac-window-header">
+        <div class="traffic-lights">
+          <div class="traffic-dot traffic-red"></div>
+          <div class="traffic-dot traffic-yellow"></div>
+          <div class="traffic-dot traffic-green"></div>
+        </div>
+        <div class="window-title-pill">
+          saumyastores.lk/login
+        </div>
+      </div>
+      <div class="window-image-wrap">
+        <img src="saumya_screenshots/sign_in.png" alt="User Sign In Page" class="window-screenshot">
+      </div>
+    </div>
+
+    <!-- OTP Verification Overlay Modal -->
+    <div class="otp-overlay-card">
+      <div class="card-floating-badge badge-otp">
+        <div class="badge-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <span>Email OTP Verification</span>
+      </div>
+      <div class="mac-window-header" style="height: 44px;">
+        <div class="traffic-lights">
+          <div class="traffic-dot traffic-red" style="width: 10px; height: 10px;"></div>
+          <div class="traffic-dot traffic-yellow" style="width: 10px; height: 10px;"></div>
+          <div class="traffic-dot traffic-green" style="width: 10px; height: 10px;"></div>
+        </div>
+        <div style="font-size: 13px; font-weight: 800; color: #34d399; letter-spacing: 1px;">2FA SECURITY GATEWAY</div>
+      </div>
+      <div class="window-image-wrap" style="height: calc(100% - 44px); padding: 8px;">
+        <img src="saumya_screenshots/otp_verification.png" alt="Email OTP Verification Modal" class="window-screenshot" style="border-radius: 12px; object-fit: contain;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Global Footer -->
+  <footer class="footer-bar">
+    <div class="footer-left">
+      <div class="footer-stat">
+        <span>● RESOLUTION:</span> 3840 × 2160 UHD 4K
+      </div>
+      <div class="footer-stat">
+        <span>● ASPECT RATIO:</span> 16:9 Landscape
+      </div>
+      <div class="footer-stat">
+        <span>● COLOR PALETTE:</span> Deep Emerald, Obsidian & Mint (#020D07 / #10B981)
+      </div>
+      <div class="footer-stat">
+        <span>● TECH STACK:</span> MongoDB · Express · React · Node.js · Tailwind CSS
+      </div>
+    </div>
+    <div class="footer-right">
+      <span>G.H. Chamara Rusiru Saumya</span>
+      <span>•</span>
+      <span>Full-Stack Software Engineering Project Showcase</span>
+      <span>•</span>
+      <span>Wellawaya, Sri Lanka</span>
+    </div>
+  </footer>
+
+</body>
+</html>

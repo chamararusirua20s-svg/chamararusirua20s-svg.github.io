@@ -1,16 +1,16 @@
-import React, { useState, useMemo, useRef } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import React, { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   FolderGit2,
   Github,
-  Award,
   ArrowRight,
+  ExternalLink,
   Info
 } from 'lucide-react';
 import { projectsData } from '../data/portfolioData';
 import { ProjectItem, ProjectCategory } from '../types';
 import { staggerContainer, fadeInUp } from '../utils/motion';
-import { TechBadge } from './TechBrandIcons';
 
 interface ProjectsProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -23,164 +23,139 @@ const categories: { label: string; value: ProjectCategory }[] = [
   { label: 'Mobile Apps', value: 'Mobile' }
 ];
 
-// Interactive 3D Tilt & Spotlight Project Card
+// Modern Light Project Card
 const ProjectCard: React.FC<{
   project: ProjectItem;
-  onSelect: () => void;
-}> = ({ project, onSelect }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  onSelect?: () => void;
+}> = ({ project }) => {
+  const navigate = useNavigate();
+  const [imageFailed, setImageFailed] = useState(false);
 
-  // Spotlight coordinates relative to card
-  const spotX = useMotionValue(0);
-  const spotY = useMotionValue(0);
-
-  // Tilt springs
-  const springX = useSpring(mouseX, { stiffness: 220, damping: 22 });
-  const springY = useSpring(mouseY, { stiffness: 220, damping: 22 });
-
-  const rotateX = useTransform(springY, [-180, 180], [6, -6]);
-  const rotateY = useTransform(springX, [-180, 180], [-6, 6]);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    spotX.set(x);
-    spotY.set(y);
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    mouseX.set(x - centerX);
-    mouseY.set(y - centerY);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
+  const handleCardClick = () => {
+    navigate(`/projects/${project.id}`);
   };
 
   return (
     <motion.article
       layout
       variants={fadeInUp}
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: 'preserve-3d',
-      }}
-      className="group relative flex flex-col rounded-3xl border border-white/10 bg-[#0c1220]/85 light:bg-white light:border-slate-200 overflow-hidden backdrop-blur-md transition-all duration-300 hover:border-[#00F0FF]/50 hover:shadow-[0_12px_40px_rgba(0,240,255,0.22)] cursor-pointer"
+      whileHover={{ y: -6, transition: { duration: 0.25 } }}
+      onClick={handleCardClick}
+      className="group relative flex flex-col rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-sm hover:shadow-card-hover hover:border-indigo-200 transition-all duration-300 cursor-pointer"
       data-cursor="CASE STUDY"
-      onClick={onSelect}
     >
-      {/* Interactive Radial Spotlight on card surface */}
-      <motion.div
-        className="pointer-events-none absolute -inset-px rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-0"
-        style={{
-          background: useTransform(
-            [spotX, spotY],
-            ([x, y]) =>
-              `radial-gradient(350px circle at ${x}px ${y}px, rgba(0,240,255,0.15), transparent 80%)`
-          ),
-        }}
-      />
+      {/* 16:9 Image Banner with Robust Fallback */}
+      <div className="relative aspect-video w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+        {!imageFailed ? (
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            onError={() => setImageFailed(true)}
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-tr from-indigo-50 via-white to-cyan-50 flex flex-col items-center justify-center p-6 text-center">
+            <div className="h-14 w-14 rounded-2xl bg-white shadow-sm border border-slate-200 flex items-center justify-center text-[#4F46E5] font-black text-2xl font-display mb-2">
+              {project.title.charAt(0)}
+            </div>
+            <span className="text-xs font-bold text-[#0B1020] font-display line-clamp-1 max-w-[80%]">
+              {project.title}
+            </span>
+          </div>
+        )}
 
-      {/* Visual Image Banner with 16:9 aspect ratio and rounded top */}
-      <div className="relative aspect-video w-full overflow-hidden bg-slate-950/80 border-b border-white/10 light:border-slate-100 rounded-t-3xl">
-        <img
-          src={project.image}
-          alt={project.title}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1220] via-transparent to-transparent opacity-80" />
-
-        {/* Category & Badge */}
+        {/* Category & Type Badges */}
         <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5 z-10 max-w-[85%]">
           {project.categories && project.categories.length > 0 ? (
-            project.categories.map((cat) => (
+            project.categories.slice(0, 2).map((cat) => (
               <span
                 key={cat}
-                className="rounded-full bg-slate-950/90 backdrop-blur-md px-2.5 py-1 text-[10px] font-mono font-semibold text-[#00F0FF] border border-[#00F0FF]/30 shadow-sm"
+                className="rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-bold text-[#4F46E5] border border-slate-200 shadow-sm"
               >
                 {cat}
               </span>
             ))
           ) : (
-            <>
-              <span className="rounded-full bg-slate-950/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-semibold text-[#00F0FF] border border-[#00F0FF]/30">
-                {project.category}
-              </span>
-              <span className="rounded-full bg-slate-950/85 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-semibold text-purple-300 border border-purple-500/30">
-                {project.typeBadge}
-              </span>
-            </>
+            <span className="rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-bold text-[#4F46E5] border border-slate-200 shadow-sm">
+              {project.category}
+            </span>
+          )}
+
+          {project.typeBadge && (
+            <span className="rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[10px] font-mono font-medium text-[#5B6478] border border-slate-200 shadow-sm">
+              {project.typeBadge}
+            </span>
           )}
         </div>
 
-        {/* Quick Expand hover trigger */}
+        {/* Hover quick badge */}
         <div className="absolute bottom-3.5 right-3.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
-          <span className="inline-flex items-center gap-1.5 rounded-xl bg-[#00F0FF] text-slate-950 px-3.5 py-1.5 text-[11px] font-bold font-display shadow-md shadow-[#00F0FF]/40">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4F46E5] text-white px-3.5 py-1.5 text-[11px] font-bold font-display shadow-md shadow-indigo-500/30">
             <span>Case Study</span>
             <ArrowRight className="h-3 w-3" />
           </span>
         </div>
       </div>
 
-      {/* Card Content */}
-      <div className="flex flex-col flex-1 p-6 relative z-10">
-        {/* Title */}
-        <h3 className="text-xl font-bold font-display text-white light:text-slate-900 group-hover:text-[#00F0FF] transition-colors mb-2 line-clamp-1 tracking-tight">
-          {project.title}
-        </h3>
+      {/* Card Body */}
+      <div className="flex flex-col flex-1 p-6 sm:p-7 justify-between space-y-4">
+        <div className="space-y-2">
+          {/* Unclipped 2-line Title */}
+          <h3 className="text-lg sm:text-xl font-bold font-display text-[#0B1020] group-hover:text-[#4F46E5] transition-colors line-clamp-2 leading-snug">
+            {project.title}
+          </h3>
 
-        {/* Short description */}
-        <p className="text-xs sm:text-sm text-slate-300 light:text-slate-600 line-clamp-3 mb-4 leading-relaxed font-sans">
-          {project.shortDescription}
-        </p>
+          {/* 2-line Short Description */}
+          <p className="text-xs text-[#5B6478] line-clamp-2 leading-relaxed">
+            {project.shortDescription}
+          </p>
+        </div>
 
-        {/* Personal Contribution callout */}
-        {project.personalContribution && (
-          <div className="mb-4 rounded-xl border border-[#00F0FF]/25 bg-[#00F0FF]/5 p-3.5 text-xs text-cyan-200/90 leading-snug shadow-sm">
-            <div className="flex items-center gap-1.5 font-semibold text-[#00F0FF] mb-1 font-mono">
-              <Award className="h-3.5 w-3.5 shrink-0" />
-              <span>Chamara's Key Contribution:</span>
-            </div>
-            <p className="line-clamp-2">{project.personalContribution}</p>
-          </div>
-        )}
-
-        {/* Technologies Badges with Brand Icons */}
-        <div className="mt-auto pt-4 border-t border-white/5 light:border-slate-100">
-          <div className="flex flex-wrap gap-1.5 mb-5">
-            {project.technologies.slice(0, 4).map((tech) => (
-              <TechBadge key={tech} tech={tech} size="sm" />
-            ))}
-            {project.technologies.length > 4 && (
-              <span className="inline-flex items-center rounded-lg bg-white/5 light:bg-slate-100 px-2.5 py-1 text-[10px] font-mono font-medium text-[#00F0FF] border border-white/10">
-                +{project.technologies.length - 4} more
-              </span>
-            )}
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center justify-between gap-2">
-            <button
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelect();
-              }}
-              className="inline-flex items-center gap-1.5 text-xs font-bold font-display text-[#00F0FF] hover:text-cyan-300 transition-colors focus:outline-none group/btn"
+        {/* Tech Chips */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.technologies.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-md bg-slate-50 px-2 py-0.5 text-[10px] font-mono text-[#5B6478] border border-slate-200"
             >
-              <Info className="h-3.5 w-3.5 group-hover/btn:scale-110 transition-transform" />
-              <span className="underline decoration-[#00F0FF]/40 group-hover/btn:decoration-[#00F0FF]">Full Case Study</span>
-            </button>
+              {tech}
+            </span>
+          ))}
+          {project.technologies.length > 4 && (
+            <span className="rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-mono text-[#4F46E5] font-semibold">
+              +{project.technologies.length - 4}
+            </span>
+          )}
+        </div>
+
+        {/* Action Row */}
+        <div className="flex items-center justify-between pt-4 border-t border-slate-100">
+          <Link
+            to={`/projects/${project.id}`}
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-bold font-display text-[#4F46E5] hover:text-indigo-700 transition-colors"
+          >
+            <Info className="h-3.5 w-3.5" />
+            <span>Full Case Study</span>
+          </Link>
+
+          <div className="flex items-center gap-2">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-mono font-medium text-[#5B6478] hover:text-[#0B1020] hover:bg-white transition-all shadow-sm"
+                aria-label={`Live demo for ${project.title}`}
+              >
+                <ExternalLink className="h-3 w-3" />
+                <span>Live</span>
+              </a>
+            )}
 
             {project.githubUrl && (
               <a
@@ -188,11 +163,11 @@ const ProjectCard: React.FC<{
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium font-mono text-slate-300 hover:text-white hover:bg-white/10 hover:border-[#00F0FF]/40 transition-all shadow-sm"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-mono font-medium text-[#5B6478] hover:text-[#0B1020] hover:bg-white transition-all shadow-sm"
                 aria-label={`View ${project.title} on GitHub`}
                 data-cursor="CODE"
               >
-                <Github className="h-3.5 w-3.5" />
+                <Github className="h-3 w-3" />
                 <span>Code</span>
               </a>
             )}
@@ -212,30 +187,29 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
   }, [activeCategory]);
 
   return (
-    <section id="projects" className="py-24 md:py-32 relative overflow-hidden">
+    <section id="projects" className="py-20 md:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-12 space-y-3"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl mb-12 space-y-3"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#00F0FF]/10 border border-[#00F0FF]/20 px-3.5 py-1 text-xs font-semibold text-[#00F0FF]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 border border-indigo-100 px-3.5 py-1 text-xs font-semibold text-[#4F46E5]">
             <FolderGit2 className="h-3.5 w-3.5" />
-            <span>Featured Engineering Work</span>
+            <span>Project Portfolio</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-white light:text-slate-900">
-            Selected <span className="bg-gradient-to-r from-[#00F0FF] via-cyan-300 to-violet-400 bg-clip-text text-transparent">Projects & Systems</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 light:text-slate-600 font-sans">
-            All 7 functional systems spanning full-stack web platforms, Java enterprise architectures, and native mobile apps.
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-[#0B1020]">
+            Selected <span className="bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">Projects & Systems</span>
+          </h1>
+          <p className="text-sm sm:text-base text-[#5B6478] font-sans leading-relaxed">
+            All 7 functional systems spanning full-stack web platforms, Java enterprise architectures, and native mobile apps. Each with an in-depth case study and repository links.
           </p>
         </motion.div>
 
-        {/* Filter Tabs with animated layoutId pill */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-14">
+        {/* Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-start sm:justify-center gap-2 mb-12">
           {categories.map((cat) => {
             const count =
               cat.value === 'All'
@@ -247,26 +221,16 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
               <button
                 key={cat.value}
                 onClick={() => setActiveCategory(cat.value)}
-                className={`relative flex items-center gap-2 rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold font-display transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
+                className={`relative flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold font-display transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                   isActive
-                    ? 'text-slate-950 font-bold'
-                    : 'text-slate-400 light:text-slate-600 hover:text-white light:hover:text-slate-950 bg-[#0c1220] light:bg-white border border-white/10 light:border-slate-200'
+                    ? 'bg-[#4F46E5] text-white shadow-md shadow-indigo-500/25'
+                    : 'bg-white text-[#5B6478] hover:text-[#0B1020] border border-slate-200 shadow-sm'
                 }`}
-                data-cursor="FILTER"
               >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeProjectTabPill"
-                    className="absolute inset-0 bg-gradient-to-r from-[#00F0FF] via-cyan-300 to-blue-400 rounded-xl shadow-[0_0_20px_rgba(0,240,255,0.4)]"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{cat.label}</span>
+                <span>{cat.label}</span>
                 <span
-                  className={`relative z-10 rounded-full px-1.5 py-0.5 text-[10px] font-bold font-mono ${
-                    isActive
-                      ? 'bg-slate-950/25 text-slate-950'
-                      : 'bg-white/10 light:bg-slate-100 text-slate-400 light:text-slate-600'
+                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${
+                    isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-[#5B6478]'
                   }`}
                 >
                   {count}
@@ -276,14 +240,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
           })}
         </div>
 
-        {/* Projects Grid with Staggered Entrance */}
+        {/* Projects Grid */}
         <motion.div
           layout
-          variants={staggerContainer(0.08, 0.1)}
+          variants={staggerContainer(0.08, 0.05)}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          animate="visible"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
         >
           <AnimatePresence>
             {filteredProjects.map((project) => (
@@ -295,13 +258,6 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
             ))}
           </AnimatePresence>
         </motion.div>
-
-        {/* Centralized Editable Notice */}
-        <div className="mt-14 rounded-2xl border border-white/10 bg-[#0c1220]/60 p-5 text-center max-w-2xl mx-auto backdrop-blur-md">
-          <p className="text-xs text-slate-400 font-mono">
-            💡 All project data, screenshots, and repository links are centralized in <code className="text-[#00F0FF] bg-[#00F0FF]/10 px-1.5 py-0.5 rounded">src/data/portfolioData.ts</code>.
-          </p>
-        </div>
       </div>
     </section>
   );

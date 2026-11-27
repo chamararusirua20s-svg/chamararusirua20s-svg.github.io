@@ -387,7 +387,7 @@ export const TechBadge: React.FC<{
 
   return (
     <div
-      className={`group relative inline-flex items-center gap-1.5 rounded-lg border transition-all duration-200 backdrop-blur-sm cursor-default hover:scale-[1.03] ${
+      className={`group relative inline-flex items-center gap-1.5 rounded-xl border transition-all duration-200 bg-white/90 shadow-sm hover:shadow-md hover:-translate-y-0.5 cursor-default ${
         isSmall
           ? 'px-2.5 py-1 text-[11px]'
           : isLarge
@@ -395,34 +395,32 @@ export const TechBadge: React.FC<{
           : 'px-3 py-1.5 text-xs'
       }`}
       style={{
-        backgroundColor: 'rgba(12, 18, 32, 0.75)',
-        borderColor: meta.borderColor,
+        borderColor: '#E2E6EE',
       }}
     >
       <div
-        className="pointer-events-none absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
         style={{
-          boxShadow: `0 0 15px ${meta.bgGlow}`,
-          background: `radial-gradient(circle at 50% 50%, ${meta.bgGlow}, transparent 70%)`
+          boxShadow: `0 4px 14px ${meta.bgGlow}`,
+          background: `radial-gradient(circle at 50% 50%, ${meta.bgGlow}, transparent 75%)`
         }}
       />
       <div className="relative z-10 flex items-center justify-center shrink-0">
         <TechLogoSVG
           tech={tech}
           className={isSmall ? 'w-3.5 h-3.5' : isLarge ? 'w-5 h-5' : 'w-4 h-4'}
-          color={meta.brandColor}
+          color={meta.brandColor === '#FFFFFF' ? '#0B1020' : meta.brandColor}
         />
       </div>
       <span
-        className="relative z-10 font-mono font-medium transition-colors"
-        style={{ color: '#E2E8F0' }}
+        className="relative z-10 font-mono font-semibold text-[#0B1020] transition-colors"
       >
         {meta.name}
       </span>
       {showCategory && (
         <span
-          className="relative z-10 ml-1 rounded px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider opacity-75"
-          style={{ backgroundColor: meta.bgGlow, color: meta.brandColor }}
+          className="relative z-10 ml-1 rounded-md px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider font-semibold"
+          style={{ backgroundColor: '#F1F5F9', color: '#475569' }}
         >
           {meta.category}
         </span>

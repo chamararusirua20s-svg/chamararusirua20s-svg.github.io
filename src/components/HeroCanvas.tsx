@@ -61,7 +61,7 @@ export const HeroCanvas: React.FC = () => {
     const particleCount = Math.min(75, Math.floor((width * height) / 12000));
     let particles: Particle[] = [];
 
-    const colors = ['rgba(0, 240, 255, 0.85)', 'rgba(56, 189, 248, 0.75)', 'rgba(139, 92, 246, 0.75)'];
+    const colors = ['rgba(79, 70, 229, 0.45)', 'rgba(6, 182, 212, 0.45)', 'rgba(139, 92, 246, 0.4)'];
 
     const initParticles = () => {
       particles = [];
@@ -96,8 +96,8 @@ export const HeroCanvas: React.FC = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            const alpha = (1 - dist / maxDistance) * 0.18;
-            ctx.strokeStyle = `rgba(0, 240, 255, ${alpha})`;
+            const alpha = (1 - dist / maxDistance) * 0.16;
+            ctx.strokeStyle = `rgba(79, 70, 229, ${alpha})`;
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -140,7 +140,7 @@ export const HeroCanvas: React.FC = () => {
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = p.color;
         ctx.shadowBlur = 10;
-        ctx.shadowColor = '#00F0FF';
+        ctx.shadowColor = p.color;
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -161,7 +161,7 @@ export const HeroCanvas: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none -z-10 opacity-70 dark:opacity-80 light:opacity-40"
+      className="absolute inset-0 w-full h-full pointer-events-none -z-10 opacity-50"
       aria-hidden="true"
     />
   );

@@ -10,7 +10,6 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
   const [isFinished, setIsFinished] = useState(false);
 
   useEffect(() => {
-    // If reduced motion is preferred, finish quickly
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       setPercent(100);
@@ -25,15 +24,14 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
           clearInterval(interval);
           setTimeout(() => {
             setIsFinished(true);
-            setTimeout(onComplete, 800);
-          }, 200);
+            setTimeout(onComplete, 650);
+          }, 150);
           return 100;
         }
-        // Realistic easing progress jump
-        const increment = Math.floor(Math.random() * 8) + 3;
+        const increment = Math.floor(Math.random() * 9) + 4;
         return Math.min(100, prev + increment);
       });
-    }, 40);
+    }, 35);
 
     return () => clearInterval(interval);
   }, [onComplete]);
@@ -47,31 +45,33 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
           exit={{
             y: '-100%',
             transition: {
-              duration: 0.85,
+              duration: 0.75,
               ease: [0.76, 0, 0.24, 1],
             },
           }}
-          className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#04060a] p-8 sm:p-12 text-white select-none pointer-events-auto"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-[#F7F8FC] p-8 sm:p-12 text-[#0B1020] select-none pointer-events-auto"
         >
           {/* Top minimal indicator */}
-          <div className="w-full flex justify-between items-center text-xs font-mono text-slate-500">
+          <div className="w-full flex justify-between items-center text-xs font-mono text-[#5B6478]">
             <span className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-[#00F0FF] animate-ping" />
-              <span>INITIALIZING SYSTEM</span>
+              <span className="h-2 w-2 rounded-full bg-[#4F46E5] animate-ping" />
+              <span className="font-semibold text-[#0B1020]">CHAMARA RUSIRU SAUMYA</span>
             </span>
-            <span>COLOMBO / SLIIT</span>
+            <span className="bg-white px-2.5 py-1 rounded-full border border-slate-200 shadow-sm text-[11px]">
+              COLOMBO / SLIIT
+            </span>
           </div>
 
           {/* Center Monogram & Title */}
           <div className="flex flex-col items-center text-center space-y-4">
             <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.85, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="relative flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-tr from-[#00F0FF] to-violet-600 p-[2px] shadow-[0_0_40px_rgba(0,240,255,0.35)]"
+              transition={{ duration: 0.5 }}
+              className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-[#4F46E5] to-[#06B6D4] p-[2px] shadow-lg shadow-indigo-500/20"
             >
-              <div className="h-full w-full rounded-[14px] bg-[#06080e] flex items-center justify-center">
-                <span className="text-2xl font-black font-display tracking-wider text-transparent bg-clip-text bg-gradient-to-tr from-[#00F0FF] to-white">
+              <div className="h-full w-full rounded-[22px] bg-white flex items-center justify-center shadow-inner">
+                <span className="text-2xl font-black font-display tracking-wider bg-gradient-to-tr from-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">
                   CR
                 </span>
               </div>
@@ -80,12 +80,12 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
+              transition={{ delay: 0.15, duration: 0.4 }}
             >
-              <h2 className="text-lg font-bold font-display tracking-tight text-slate-200">
+              <h2 className="text-xl font-bold font-display tracking-tight text-[#0B1020]">
                 Chamara Rusiru Saumya
               </h2>
-              <p className="text-xs font-mono text-[#00F0FF] tracking-widest uppercase mt-0.5">
+              <p className="text-xs font-mono font-semibold text-[#4F46E5] tracking-widest uppercase mt-1">
                 Software Engineering Portfolio
               </p>
             </motion.div>
@@ -93,15 +93,15 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
 
           {/* Bottom Progress Counter */}
           <div className="w-full max-w-md space-y-3">
-            <div className="flex justify-between items-baseline font-mono text-xs text-slate-400">
-              <span>LOADING EXPERIENCE</span>
-              <span className="text-2xl font-bold font-display text-[#00F0FF]">{percent}%</span>
+            <div className="flex justify-between items-baseline font-mono text-xs text-[#5B6478]">
+              <span className="font-semibold">PREPARING PORTFOLIO</span>
+              <span className="text-2xl font-bold font-display text-[#4F46E5]">{percent}%</span>
             </div>
 
-            {/* Slim neon progress bar */}
-            <div className="h-1 w-full rounded-full bg-white/10 overflow-hidden">
+            {/* Progress Bar */}
+            <div className="h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#00F0FF] via-blue-500 to-violet-500 rounded-full shadow-[0_0_12px_rgba(0,240,255,0.8)]"
+                className="h-full bg-gradient-to-r from-[#4F46E5] via-indigo-500 to-[#06B6D4] rounded-full"
                 style={{ width: `${percent}%` }}
                 transition={{ ease: 'easeOut', duration: 0.1 }}
               />

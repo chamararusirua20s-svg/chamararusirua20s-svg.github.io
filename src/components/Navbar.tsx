@@ -1,271 +1,251 @@
 import React, { useState, useEffect } from 'react';
+import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { useTheme } from '../context/ThemeContext';
-import { Menu, X, Sun, Moon, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sparkles, Send } from 'lucide-react';
 import { MagneticButton } from './MagneticButton';
+
+import { ProjectItem } from '../types';
 
 interface NavbarProps {
   onOpenCV: () => void;
+  onSelectProject?: (project: ProjectItem) => void;
 }
 
 const navItems = [
-  { name: 'Home', href: '#home' },
-  { name: 'About', href: '#about' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Education', href: '#education' },
-  { name: 'Certifications', href: '#certifications' },
-  { name: 'Contact', href: '#contact' }
+  { name: 'Home',           path: '/' },
+  { name: 'About',          path: '/about' },
+  { name: 'Skills',         path: '/skills' },
+  { name: 'Projects',       path: '/projects' },
+  { name: 'Education',      path: '/education' },
+  { name: 'Certifications', path: '/certifications' },
+  { name: 'Contact',        path: '/contact' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
-  const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState('home');
+  const navigate = useNavigate();
+  const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [visible, setVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
 
-  // Slim scroll progress bar at the very top of viewport
+  // Top reading progress bar
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 30,
-    restDelta: 0.001
+    restDelta: 0.001,
   });
 
   useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 30);
+      const y = window.scrollY;
+      setScrolled(y > 20);
 
-      // Hide on scroll down, show on scroll up
-      if (currentScrollY > 120) {
-        if (currentScrollY > lastScrollY && currentScrollY - lastScrollY > 10) {
+      // Hide on scroll down, reveal on scroll up
+      if (y > 100) {
+        if (y > lastScrollY && y - lastScrollY > 12) {
           setVisible(false);
-        } else if (lastScrollY - currentScrollY > 10) {
+        } else if (lastScrollY - y > 8) {
           setVisible(true);
         }
       } else {
         setVisible(true);
       }
-      setLastScrollY(currentScrollY);
-
-      // Section spy
-      const sections = navItems.map((item) => item.href.substring(1));
-      const scrollPosition = currentScrollY + 160;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i]);
-        if (section) {
-          const top = section.offsetTop;
-          if (scrollPosition >= top) {
-            setActiveSection(sections[i]);
-            break;
-          }
-        }
-      }
+      setLastScrollY(y);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
+  // Close mobile menu when navigating
+  const handleNavClick = (path: string) => {
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      const topOffset = 80;
-      const elementPosition = target.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - topOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
+    navigate(path);
   };
 
   return (
     <>
-      {/* Top Reading Progress Bar */}
+      {/* Top Reading Progress Bar (Indigo to Cyan) */}
       <motion.div
-        className="fixed top-0 left-0 right-0 h-[2.5px] bg-gradient-to-r from-[#00F0FF] via-blue-500 to-violet-500 origin-left z-50 shadow-[0_0_12px_rgba(0,240,255,0.8)]"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#4F46E5] via-indigo-500 to-[#06B6D4] origin-left z-50 shadow-sm"
         style={{ scaleX }}
       />
 
       <header
         className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
           visible ? 'translate-y-0' : '-translate-y-full'
-        } ${
-          scrolled
-            ? 'bg-[#04060a]/85 dark:bg-[#04060a]/85 light:bg-white/85 backdrop-blur-xl border-b border-white/[0.08] light:border-slate-200/80 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.35)]'
-            : 'bg-transparent py-5'
-        }`}
+        } ${scrolled ? 'py-3' : 'py-5'}`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo / Brand with Magnetic Attraction */}
-          <MagneticButton strength={0.25}>
-            <a
-              href="#home"
-              onClick={(e) => handleNavClick(e, '#home')}
-              className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] rounded-xl"
-              aria-label="Chamara Rusiru Saumya portfolio home"
-              data-cursor="CR"
-            >
-              <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-[#00F0FF] to-violet-600 text-slate-950 font-black text-sm tracking-wider shadow-md shadow-[#00F0FF]/25 group-hover:scale-105 group-hover:shadow-[#00F0FF]/40 transition-all duration-300">
-                CR
-                <span className="absolute -bottom-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-                </span>
-              </div>
-              <div className="hidden sm:block text-left">
-                <span className="block font-bold text-sm tracking-tight text-white light:text-slate-900 group-hover:text-[#00F0FF] transition-colors font-display">
-                  Chamara Rusiru
-                </span>
-                <span className="block text-[11px] font-mono text-slate-400 light:text-slate-500">
-                  SE Undergraduate • SLIIT
-                </span>
-              </div>
-            </a>
-          </MagneticButton>
-
-          {/* Desktop Nav Items with LayoutId Pill */}
-          <nav
-            className="hidden lg:flex items-center gap-1 bg-white/[0.04] dark:bg-white/[0.04] light:bg-slate-100/80 p-1.5 rounded-full border border-white/[0.08] light:border-slate-200 backdrop-blur-md shadow-inner"
-            role="navigation"
-            aria-label="Main Navigation"
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            className={`flex items-center justify-between transition-all duration-300 rounded-full px-4 sm:px-5 py-2.5 ${
+              scrolled
+                ? 'bg-white/90 backdrop-blur-xl border border-slate-200/90 shadow-[0_8px_30px_rgb(0,0,0,0.06)]'
+                : 'bg-white/70 backdrop-blur-lg border border-slate-200/60 shadow-[0_4px_20px_rgb(0,0,0,0.03)]'
+            }`}
           >
-            {navItems.map((item) => {
-              const isActive = activeSection === item.href.substring(1);
-              return (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
-                  className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] ${
-                    isActive
-                      ? 'text-[#00F0FF] light:text-cyan-700'
-                      : 'text-slate-300 light:text-slate-600 hover:text-white light:hover:text-slate-950'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="activeNavPill"
-                      className="absolute inset-0 bg-white/10 light:bg-white rounded-full border border-white/10 light:border-slate-200 light:shadow-sm"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{item.name}</span>
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Action Controls */}
-          <div className="flex items-center gap-2.5">
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle color theme"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-colors light:border-slate-200 light:bg-slate-100 light:text-slate-700 light:hover:bg-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
-              data-cursor="THEME"
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-amber-400" />
-              ) : (
-                <Moon className="h-4 w-4 text-violet-600" />
-              )}
-            </button>
-
-            {/* CV Download / Preview Button */}
-            <button
-              onClick={onOpenCV}
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold rounded-xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 px-3.5 py-2 text-[#00F0FF] hover:bg-[#00F0FF] hover:text-slate-950 transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
-              data-cursor="CV"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>CV</span>
-            </button>
-
-            {/* Let's Talk CTA */}
-            <MagneticButton strength={0.3}>
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, '#contact')}
-                className="hidden md:inline-flex items-center gap-1.5 text-xs font-bold font-display rounded-xl bg-gradient-to-r from-[#00F0FF] via-cyan-400 to-blue-500 px-4 py-2 text-slate-950 hover:opacity-95 transition-all duration-300 shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_25px_rgba(0,240,255,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+            {/* Logo / Brand */}
+            <MagneticButton strength={0.25}>
+              <NavLink
+                to="/"
+                className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-full"
+                aria-label="Chamara Rusiru Saumya home"
               >
-                <span>Let's Talk</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+                <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-[#4F46E5] to-[#06B6D4] text-white font-black text-xs tracking-wider shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-all duration-300">
+                  CR
+                  <span className="absolute -bottom-0.5 -right-0.5 flex h-2.5 w-2.5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                  </span>
+                </div>
+                <div className="hidden sm:block text-left">
+                  <span className="block font-bold text-sm tracking-tight text-[#0B1020] group-hover:text-[#4F46E5] transition-colors font-display">
+                    Chamara Rusiru
+                  </span>
+                  <span className="block text-[11px] font-mono text-[#5B6478]">
+                    SE Undergraduate • SLIIT
+                  </span>
+                </div>
+              </NavLink>
             </MagneticButton>
 
-            {/* Mobile menu button */}
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-colors light:border-slate-200 light:bg-slate-100 light:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
+            {/* Desktop Navigation Links with Animated layoutId Pill */}
+            <nav
+              className="hidden lg:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70"
+              role="navigation"
+              aria-label="Main Navigation"
             >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.name}
+                  to={item.path}
+                  end={item.path === '/'}
+                  className={({ isActive }) =>
+                    `relative px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-tight transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                      isActive
+                        ? 'text-[#4F46E5]'
+                        : 'text-[#5B6478] hover:text-[#0B1020]'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.div
+                          layoutId="activeNavPill"
+                          className="absolute inset-0 bg-white rounded-full shadow-sm border border-slate-200/80"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <span className="relative z-10" aria-current={isActive ? 'page' : undefined}>
+                        {item.name}
+                      </span>
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+
+            {/* Action Buttons (No Theme Toggle) */}
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              {/* CV Button */}
+              <button
+                onClick={onOpenCV}
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold font-display rounded-full border border-indigo-200 bg-indigo-50/70 px-4 py-2 text-[#4F46E5] hover:bg-[#4F46E5] hover:text-white transition-all duration-300 shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                data-cursor="CV"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>CV</span>
+              </button>
+
+              {/* Let's Talk CTA */}
+              <MagneticButton strength={0.3}>
+                <button
+                  onClick={() => handleNavClick('/contact')}
+                  className="hidden md:inline-flex items-center gap-1.5 text-xs font-bold font-display rounded-full bg-gradient-to-r from-[#4F46E5] via-indigo-600 to-[#06B6D4] px-5 py-2 text-white hover:opacity-95 transition-all duration-300 shadow-md shadow-indigo-500/25 hover:shadow-indigo-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                  data-cursor="CONTACT"
+                >
+                  <span>Let's Talk</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </MagneticButton>
+
+              {/* Mobile Hamburger Button */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#0B1020] hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
+              >
+                <AnimatePresence mode="wait">
+                  {mobileMenuOpen ? (
+                    <motion.span key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
+                      <X className="h-4 w-4" />
+                    </motion.span>
+                  ) : (
+                    <motion.span key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.18 }}>
+                      <Menu className="h-4 w-4" />
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Slide-in Sheet */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:hidden overflow-hidden border-b border-white/10 light:border-slate-200 bg-[#04060a]/95 light:bg-white/95 backdrop-blur-2xl shadow-2xl"
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden mx-4 mt-2 rounded-3xl border border-slate-200/90 bg-white/95 backdrop-blur-2xl shadow-xl overflow-hidden p-5"
             >
-              <div className="p-6 space-y-4">
-                <div className="flex flex-col gap-1.5">
+              <div className="space-y-3">
+                <div className="flex flex-col gap-1">
                   {navItems.map((item, idx) => {
-                    const isActive = activeSection === item.href.substring(1);
+                    const isActive = item.path === '/' ? location.pathname === '/' : location.pathname.startsWith(item.path);
                     return (
-                      <motion.a
+                      <motion.button
                         key={item.name}
-                        href={item.href}
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: idx * 0.03 }}
-                        onClick={(e) => handleNavClick(e, item.href)}
-                        className={`flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                        transition={{ delay: idx * 0.025 }}
+                        onClick={() => handleNavClick(item.path)}
+                        className={`flex items-center justify-between px-4 py-2.5 rounded-2xl text-sm font-semibold transition-colors text-left ${
                           isActive
-                            ? 'bg-[#00F0FF]/15 text-[#00F0FF] light:bg-cyan-50 light:text-cyan-600'
-                            : 'text-slate-300 light:text-slate-700 hover:bg-white/5 light:hover:bg-slate-100'
+                            ? 'bg-indigo-50 text-[#4F46E5] font-bold'
+                            : 'text-[#5B6478] hover:bg-slate-50 hover:text-[#0B1020]'
                         }`}
                       >
                         <span>{item.name}</span>
-                        {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#00F0FF]" />}
-                      </motion.a>
+                        {isActive && (
+                          <span className="h-2 w-2 rounded-full bg-[#4F46E5] shadow-sm" />
+                        )}
+                      </motion.button>
                     );
                   })}
                 </div>
 
-                <div className="pt-4 border-t border-white/10 light:border-slate-200 flex flex-col gap-2.5">
+                <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
                   <button
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      onOpenCV();
-                    }}
-                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 text-[#00F0FF] font-semibold text-sm"
+                    onClick={() => { setMobileMenuOpen(false); onOpenCV(); }}
+                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-2xl border border-indigo-200 bg-indigo-50/70 text-[#4F46E5] font-bold text-xs"
                   >
                     <Sparkles className="h-4 w-4" />
-                    Download / Request CV
+                    Download / View CV
                   </button>
-                  <a
-                    href="#contact"
-                    onClick={(e) => handleNavClick(e, '#contact')}
-                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-gradient-to-r from-[#00F0FF] to-violet-600 text-slate-950 font-bold text-sm"
+                  <button
+                    onClick={() => handleNavClick('/contact')}
+                    className="flex items-center justify-center gap-2 w-full py-2.5 rounded-2xl bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white font-bold text-xs shadow-md shadow-indigo-500/20"
                   >
+                    <Send className="h-3.5 w-3.5" />
                     Contact Me Directly
-                  </a>
+                  </button>
                 </div>
               </div>
             </motion.div>

@@ -1,0 +1,2 @@
+/* SPA fallback: redirect all 404s to index.html for Netlify */
+/*  200  */

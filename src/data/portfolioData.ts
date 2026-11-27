@@ -697,12 +697,14 @@ export const projectsData: ProjectItem[] = [
 
 export const educationHistory: EducationItem[] = [
   {
-    institution: "Sri Lanka Institute of Information Technology (SLIIT)",
+    institution: "SLIIT (Sri Lanka Institute of Information Technology)",
     degree: "BSc (Hons) in Information Technology",
     field: "Specializing in Information Technology",
     period: "2023 – Present",
     location: "Malabe, Sri Lanka",
-    status: "Currently Reading (Undergraduate)",
+    status: "Currently Studying",
+    shortStatus: "Undergraduate · Currently Studying",
+    logo: "/education/sliit-logo.png",
     details: [
       "Acquiring strong foundation in Software Engineering principles, Data Structures & Algorithms, Object-Oriented Programming (Java, C++), and Database Systems.",
       "Hands-on architectural experience building full-stack web platforms (React, Spring Boot, MERN) and mobile applications (Kotlin, React Native).",
@@ -716,6 +718,8 @@ export const educationHistory: EducationItem[] = [
     period: "2020 – 2023",
     location: "Monaragala, Sri Lanka",
     status: "Completed",
+    shortStatus: "Completed",
+    logo: "/education/school-logo.png",
     details: [
       "Completed secondary education in the Technology Stream, building initial foundations in Information & Communication Technology, Engineering Technology, and Science for Technology.",
       "Demonstrated analytical problem solving and technical curiosity which sparked the transition into undergraduate Software Engineering."
@@ -725,26 +729,49 @@ export const educationHistory: EducationItem[] = [
 
 export const certificationsData: CertificationItem[] = [
   {
+    id: "mongodb-shell",
     title: "Connecting to a MongoDB Database Using the MongoDB Shell",
     issuer: "MongoDB",
     date: "February 2026",
-    verified: true
+    verified: true,
+    image: "/certificates/mongodb-certificate.png",
+    credentialId: "MDBrggo7x33w5",
+    type: "Database & Cloud",
+    orientation: "landscape"
   },
   {
+    id: "python-beginners",
     title: "Python for Beginners",
     issuer: "Centre for Open & Distance Learning (CODL), University of Moratuwa",
     date: "June 2026",
-    verified: true
+    verified: true,
+    image: "/certificates/python-beginners-uom.png",
+    verificationCode: "42uxnkj61U",
+    verificationUrl: "https://open.uom.lk/verify",
+    type: "Programming & Algorithms",
+    orientation: "landscape"
   },
   {
-    title: "Diploma in Information Technology (DIT)",
-    issuer: "ESOFT Metro Campus",
-    verified: true
+    id: "diploma-it",
+    title: "Diploma in Information Technology (DITEC)",
+    issuer: "ESOFT Metro Campus • Pearson Assured",
+    date: "June 2019",
+    verified: true,
+    image: "/certificates/diploma-in-it-esoft.png",
+    credentialId: "93104A:DNF51 :LH91017: 000265826",
+    type: "Information Technology",
+    orientation: "portrait"
   },
   {
-    title: "Diploma in English",
-    issuer: "ESOFT Metro Campus",
-    verified: true
+    id: "diploma-english",
+    title: "Diploma in English (DIE)",
+    issuer: "ESOFT Metro Campus • Pearson Assured",
+    date: "June 2019",
+    verified: true,
+    image: "/certificates/diploma-in-english-esoft.png",
+    credentialId: "93104A:KYC06 :LH88757: 000266241",
+    type: "Professional Communication",
+    orientation: "portrait"
   }
 ];
 

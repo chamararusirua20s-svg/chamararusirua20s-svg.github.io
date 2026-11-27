@@ -1,169 +1,238 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import {
-  FolderGit2,
-  Layers,
+  Sparkles,
+  ArrowRight,
   GraduationCap,
   MapPin,
-  Sparkles,
-  ArrowRight
-} from 'lucide-react';
-import { factualHighlights } from '../data/portfolioData';
-import { SkillsMarquee } from './SkillsMarquee';
-import { staggerContainer, fadeInUp } from '../utils/motion';
-
-const iconMap = {
   FolderGit2,
-  Layers,
-  GraduationCap,
-  MapPin
-};
+  Code2,
+  Compass,
+  CheckCircle2
+} from 'lucide-react';
+import { personalInfo, factualHighlights } from '../data/portfolioData';
+import { fadeInUp, staggerContainer } from '../utils/motion';
 
 export const About: React.FC = () => {
   return (
-    <section id="about" className="py-24 md:py-32 relative overflow-hidden">
-      {/* Decorative background glow line */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[#00F0FF]/30 to-transparent" />
-
+    <section id="about" className="py-20 md:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Editorial Page Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.6 }}
-          className="text-center max-w-3xl mx-auto mb-16 space-y-3"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl mb-12 space-y-3"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#00F0FF]/10 border border-[#00F0FF]/20 px-3.5 py-1 text-xs font-semibold text-[#00F0FF]">
+          <div className="inline-flex items-center gap-2 rounded-full bg-indigo-50 border border-indigo-100 px-3.5 py-1 text-xs font-semibold text-[#4F46E5]">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Professional Profile & Journey</span>
+            <span>Profile & Journey</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold font-display tracking-tight text-white light:text-slate-900">
-            About <span className="bg-gradient-to-r from-[#00F0FF] via-cyan-300 to-violet-400 bg-clip-text text-transparent">Chamara Rusiru</span>
-          </h2>
-          <p className="text-sm sm:text-base text-slate-400 light:text-slate-600 font-sans">
-            Factual engineering background, undergraduate education, and technical development focus.
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-[#0B1020]">
+            About <span className="bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] bg-clip-text text-transparent">Chamara Rusiru</span>
+          </h1>
+          <p className="text-sm sm:text-base text-[#5B6478] font-sans leading-relaxed">
+            Software engineering undergraduate at SLIIT, specializing in full-stack web platforms, enterprise Java backends, and responsive mobile systems.
           </p>
         </motion.div>
 
-        {/* Factual Highlights Grid with Staggered Entrance */}
+        {/* Bento Grid Layout */}
         <motion.div
-          variants={staggerContainer(0.1, 0.1)}
+          variants={staggerContainer(0.08, 0.05)}
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-50px' }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16"
+          animate="visible"
+          className="grid grid-cols-1 md:grid-cols-12 gap-6"
         >
-          {factualHighlights.map((item, idx) => {
-            const Icon = iconMap[item.icon as keyof typeof iconMap] || Layers;
-            return (
-              <motion.div
-                key={idx}
-                variants={fadeInUp}
-                whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                className="group relative rounded-2xl border border-white/10 bg-[#0c1220]/80 light:bg-white light:border-slate-200 p-5 sm:p-6 backdrop-blur-md transition-colors hover:border-[#00F0FF]/40 hover:shadow-[0_10px_30px_rgba(0,240,255,0.15)] overflow-hidden"
-              >
-                {/* Subtle card glow overlay */}
-                <div className="absolute top-0 right-0 w-24 h-24 bg-[#00F0FF]/5 rounded-full blur-2xl group-hover:bg-[#00F0FF]/15 transition-colors" />
-
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00F0FF]/10 text-[#00F0FF] border border-[#00F0FF]/20 mb-4 group-hover:scale-110 group-hover:bg-[#00F0FF] group-hover:text-slate-950 transition-all duration-300">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <div className="text-2xl sm:text-3xl font-black font-display text-white light:text-slate-900 mb-1 tracking-tight">
-                  {item.value}
-                </div>
-                <div className="text-xs font-bold text-slate-300 light:text-slate-700">
-                  {item.label}
-                </div>
-                <div className="text-[11px] text-slate-500 light:text-slate-400 mt-1 font-mono">
-                  {item.subtext}
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* Masked Photo Reveal & Detailed Narrative Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
-          {/* Masked Photo Reveal */}
+          {/* Card 1: Photo Card (Span 4) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 relative group"
-            data-cursor="RUSIRU"
+            variants={fadeInUp}
+            className="md:col-span-5 lg:col-span-4 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-sm hover:shadow-card transition-all flex flex-col justify-between"
           >
-            <div className="relative rounded-3xl overflow-hidden border border-white/10 bg-slate-900 shadow-2xl aspect-[4/5] max-w-md mx-auto">
+            <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 mb-4 group">
               <img
                 src="/profile.jpg"
-                alt="Chamara Rusiru Saumya"
+                alt={personalInfo.fullName}
                 loading="lazy"
-                className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
               />
-              {/* Gradient Mask Overlays */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#04060a] via-transparent to-transparent opacity-90" />
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-black/75 backdrop-blur-md border border-white/10">
-                <span className="text-[10px] font-mono text-[#00F0FF] tracking-widest uppercase block">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent pointer-events-none" />
+
+              <div className="absolute bottom-3 left-3 right-3 p-3 rounded-xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-md">
+                <span className="text-[10px] font-mono text-[#4F46E5] font-bold tracking-widest uppercase block">
                   CANDIDATE PROFILE
                 </span>
-                <h4 className="text-sm font-bold font-display text-white">G.H. Chamara Rusiru Saumya</h4>
-                <p className="text-xs text-slate-400">SLIIT Specializing in IT (2023 – Present)</p>
+                <p className="text-xs font-bold font-display text-[#0B1020]">{personalInfo.fullName}</p>
+                <p className="text-[11px] text-[#5B6478]">SLIIT Specializing in IT (2023 – Present)</p>
               </div>
             </div>
-          </motion.div>
 
-          {/* Narrative Story */}
-          <motion.div
-            initial={{ opacity: 0, x: 25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-50px' }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 rounded-3xl border border-white/10 bg-[#0c1220]/75 light:bg-white light:border-slate-200 p-6 sm:p-8 md:p-10 backdrop-blur-md space-y-6 shadow-xl shadow-black/15"
-          >
-            <h3 className="text-2xl font-bold font-display text-white light:text-slate-900 flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#00F0FF]/10 text-[#00F0FF] font-mono text-xs font-bold border border-[#00F0FF]/20">
-                01
+            <div className="flex items-center justify-between text-xs font-mono text-[#5B6478] px-1">
+              <span className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-[#4F46E5]" />
+                {personalInfo.location}
               </span>
-              Academic Foundations & Practical Engineering
-            </h3>
-
-            <p className="text-sm sm:text-base text-slate-300 light:text-slate-600 leading-relaxed font-sans">
-              I am currently pursuing a <strong className="text-white light:text-slate-900 font-semibold">BSc (Hons) in Information Technology</strong> at the <em>Sri Lanka Institute of Information Technology (SLIIT)</em>. My journey is defined by deep curiosity and rigorous practice in building production-quality web applications, enterprise Java backends, and mobile systems.
-            </p>
-
-            <p className="text-sm sm:text-base text-slate-300 light:text-slate-600 leading-relaxed font-sans">
-              Through academic modules and team collaborations, I have designed and deployed end-to-end architectures utilizing the <strong className="text-[#00F0FF] font-semibold">MERN Stack</strong>, enterprise <strong className="text-blue-400 font-semibold">Java Spring Boot</strong> with Spring Security and OAuth2, and native Android / React Native apps. My focus is on writing maintainable code, implementing secure authentication, and delivering clean user experiences.
-            </p>
-
-            <div className="rounded-2xl border border-[#00F0FF]/25 bg-[#00F0FF]/5 p-5 text-xs sm:text-sm text-cyan-200/90 leading-relaxed shadow-sm">
-              <strong className="block text-[#00F0FF] font-semibold mb-1 font-mono uppercase tracking-wider">
-                Internship Objective:
-              </strong>
-              Actively seeking an internship opportunity in Software Engineering, Full Stack Web Development, or Mobile Development where I can contribute to impactful software systems while expanding my professional engineering skills.
-            </div>
-
-            <div className="pt-2">
-              <a
-                href="#skills"
-                className="group inline-flex items-center gap-2 text-xs font-bold text-[#00F0FF] hover:text-cyan-300 transition-colors font-display"
-              >
-                <span>Inspect Technical Stack & Capabilities</span>
-                <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-              </a>
+              <span className="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200 font-semibold text-[10px]">
+                Available for Internships
+              </span>
             </div>
           </motion.div>
-        </div>
 
-        {/* Continuous Skills Ticker Ribbon */}
-        <div className="pt-4">
-          <div className="text-center mb-2">
-            <span className="text-[11px] font-mono uppercase tracking-widest text-slate-500">
-              Core Technologies & Tooling Ticker
+          {/* Card 2: Editorial Story / Narrative (Span 8) */}
+          <motion.div
+            variants={fadeInUp}
+            className="md:col-span-7 lg:col-span-8 rounded-3xl border border-slate-200/90 bg-white p-7 sm:p-9 shadow-sm hover:shadow-card transition-all flex flex-col justify-between space-y-6"
+          >
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-[#4F46E5]" />
+                <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#4F46E5]">
+                  Academic Foundations & Practice
+                </span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#0B1020] tracking-tight">
+                Engineering Scalable Systems with Curiosity & Rigor
+              </h2>
+
+              <p className="text-sm text-[#5B6478] leading-relaxed font-sans">
+                I am currently reading for a <strong className="text-[#0B1020] font-semibold">BSc (Hons) in Information Technology</strong> at the <em>Sri Lanka Institute of Information Technology (SLIIT)</em>. My journey is defined by deep curiosity, continuous hands-on experimentation, and a passion for crafting production-grade software solutions.
+              </p>
+
+              <p className="text-sm text-[#5B6478] leading-relaxed font-sans">
+                Through academic projects and team collaborations, I have designed and deployed end-to-end architectures utilizing the <strong className="text-[#4F46E5] font-semibold">MERN Stack</strong>, enterprise <strong className="text-[#0891B2] font-semibold">Java Spring Boot</strong> with Spring Security and OAuth2, and native Android / React Native apps. My primary focus is on writing maintainable code, implementing robust authentication, and delivering clean user experiences.
+              </p>
+            </div>
+
+            {/* Internship Callout Banner */}
+            <div className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-5 space-y-1">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#4F46E5] block">
+                Internship Objective
+              </span>
+              <p className="text-xs sm:text-sm text-[#0B1020] font-medium leading-relaxed">
+                Actively seeking a Software Engineering, Full Stack Web Development, or Mobile Development internship where I can contribute to impactful production teams while expanding my engineering skills.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Card 3: Key Stats Mini Bento (Span 4) */}
+          <motion.div
+            variants={fadeInUp}
+            className="md:col-span-6 lg:col-span-4 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm hover:shadow-card transition-all space-y-5"
+          >
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#5B6478] block">
+              Core Milestones
             </span>
-          </div>
-          <SkillsMarquee />
-        </div>
+
+            <div className="space-y-4">
+              {factualHighlights.slice(0, 3).map((item, idx) => (
+                <div key={idx} className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                  <div>
+                    <span className="text-xs font-bold text-[#0B1020] block">{item.label}</span>
+                    <span className="text-[11px] font-mono text-[#5B6478]">{item.subtext}</span>
+                  </div>
+                  <span className="text-xl font-black font-display text-[#4F46E5]">{item.value}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Card 4: What I'm Focused On (Span 4) */}
+          <motion.div
+            variants={fadeInUp}
+            className="md:col-span-6 lg:col-span-4 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm hover:shadow-card transition-all space-y-4"
+          >
+            <div className="flex items-center gap-2">
+              <Code2 className="h-4 w-4 text-[#4F46E5]" />
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0B1020]">
+                Current Focus Areas
+              </span>
+            </div>
+
+            <ul className="space-y-3 text-xs text-[#5B6478]">
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#4F46E5] shrink-0 mt-0.5" />
+                <span><strong className="text-[#0B1020]">Full-Stack Web Systems:</strong> Production MERN stack, state management, RESTful APIs</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#0891B2] shrink-0 mt-0.5" />
+                <span><strong className="text-[#0B1020]">Java Enterprise Backends:</strong> Spring Boot, Spring Security, JWT, OAuth2</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-[#F97316] shrink-0 mt-0.5" />
+                <span><strong className="text-[#0B1020]">Mobile Engineering:</strong> React Native, Expo, Android Kotlin native apps</span>
+              </li>
+            </ul>
+          </motion.div>
+
+          {/* Card 5: Currently Learning & Exploring (Span 4) */}
+          <motion.div
+            variants={fadeInUp}
+            className="md:col-span-12 lg:col-span-4 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-sm hover:shadow-card transition-all space-y-4"
+          >
+            <div className="flex items-center gap-2">
+              <Compass className="h-4 w-4 text-[#06B6D4]" />
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0B1020]">
+                Currently Exploring
+              </span>
+            </div>
+
+            <div className="space-y-2.5">
+              {[
+                { title: 'Docker & Containerization', desc: 'Containerizing multi-service web apps' },
+                { title: 'Microservices Architecture', desc: 'Decoupled service communication and events' },
+                { title: 'CI/CD Pipelines & Cloud', desc: 'Automating build, test and deployment workflows' },
+              ].map((item, i) => (
+                <div key={i} className="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                  <p className="text-xs font-bold text-[#0B1020]">{item.title}</p>
+                  <p className="text-[11px] text-[#5B6478] mt-0.5">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Card 6: Quick Link Cards (Span 12) */}
+          <motion.div
+            variants={fadeInUp}
+            className="md:col-span-12 grid grid-cols-1 sm:grid-cols-2 gap-5"
+          >
+            <Link
+              to="/education"
+              className="group p-6 rounded-3xl border border-slate-200/90 bg-white shadow-sm hover:shadow-card-hover hover:border-indigo-200 transition-all flex items-center justify-between"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-50 text-[#4F46E5] border border-indigo-100 group-hover:scale-105 transition-transform">
+                  <GraduationCap className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#0B1020] group-hover:text-[#4F46E5] transition-colors">
+                    Explore Academic Education
+                  </h3>
+                  <p className="text-xs text-[#5B6478]">SLIIT Undergraduate degree curriculum and coursework</p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-[#4F46E5] group-hover:translate-x-1 transition-transform" />
+            </Link>
+
+            <Link
+              to="/projects"
+              className="group p-6 rounded-3xl border border-slate-200/90 bg-white shadow-sm hover:shadow-card-hover hover:border-indigo-200 transition-all flex items-center justify-between"
+            >
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-cyan-50 text-[#0891B2] border border-cyan-100 group-hover:scale-105 transition-transform">
+                  <FolderGit2 className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#0B1020] group-hover:text-[#0891B2] transition-colors">
+                    Browse 7 Engineering Projects
+                  </h3>
+                  <p className="text-xs text-[#5B6478]">Interactive case studies with architecture & source code</p>
+                </div>
+              </div>
+              <ArrowRight className="h-4 w-4 text-[#0891B2] group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

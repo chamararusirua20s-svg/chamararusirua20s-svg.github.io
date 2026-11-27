@@ -71,22 +71,22 @@ export const CustomCursor: React.FC = () => {
     <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden" aria-hidden="true">
       {/* Outer Spring Follower */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full flex items-center justify-center font-mono font-bold text-[10px] tracking-widest text-slate-950 transition-colors duration-200 pointer-events-none"
+        className="fixed top-0 left-0 rounded-full flex items-center justify-center font-mono font-bold text-[10px] tracking-widest text-white transition-colors duration-200 pointer-events-none"
         style={{
           x: smoothX,
           y: smoothY,
           translateX: '-50%',
           translateY: '-50%',
-          width: cursorText ? 64 : isHovered ? 48 : 26,
-          height: cursorText ? 64 : isHovered ? 48 : 26,
-          backgroundColor: cursorText ? '#00F0FF' : isHovered ? 'rgba(0, 240, 255, 0.3)' : 'transparent',
-          border: isHovered && !cursorText ? '1.5px solid #00F0FF' : !cursorText ? '1.5px solid rgba(0, 240, 255, 0.5)' : 'none',
-          boxShadow: isHovered ? '0 0 20px rgba(0, 240, 255, 0.5)' : 'none',
+          width: cursorText ? 64 : isHovered ? 48 : 24,
+          height: cursorText ? 64 : isHovered ? 48 : 24,
+          backgroundColor: cursorText ? '#4F46E5' : isHovered ? 'rgba(79, 70, 229, 0.15)' : 'transparent',
+          border: isHovered && !cursorText ? '1.5px solid #4F46E5' : !cursorText ? '1.5px solid rgba(79, 70, 229, 0.35)' : 'none',
+          boxShadow: isHovered ? '0 4px 20px rgba(79, 70, 229, 0.25)' : 'none',
         }}
-        transition={{ type: 'spring', damping: 20, stiffness: 300 }}
+        transition={{ type: 'spring', damping: 22, stiffness: 300 }}
       >
         {cursorText && (
-          <span className="select-none font-display font-extrabold text-slate-950 animate-pulse">
+          <span className="select-none font-display font-extrabold text-white text-[10px]">
             {cursorText}
           </span>
         )}
@@ -95,7 +95,7 @@ export const CustomCursor: React.FC = () => {
       {/* Tiny Center Dot (when not labeled) */}
       {!cursorText && (
         <motion.div
-          className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#00F0FF] pointer-events-none shadow-[0_0_8px_#00F0FF]"
+          className="fixed top-0 left-0 w-1.5 h-1.5 rounded-full bg-[#4F46E5] pointer-events-none shadow-[0_0_6px_rgba(79,70,229,0.5)]"
           style={{
             x: cursorX,
             y: cursorY,

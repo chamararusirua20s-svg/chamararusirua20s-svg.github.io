@@ -8,8 +8,8 @@ export const AmbientGlow: React.FC = () => {
   const mouseX = useMotionValue(-500);
   const mouseY = useMotionValue(-500);
 
-  // Smooth springs for cursor follow
-  const springConfig = { damping: 28, stiffness: 180, mass: 0.6 };
+  // Smooth spring for cursor follow
+  const springConfig = { damping: 30, stiffness: 160, mass: 0.5 };
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
@@ -46,24 +46,46 @@ export const AmbientGlow: React.FC = () => {
   }, [mouseX, mouseY]);
 
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-30" aria-hidden="true">
-      {/* Interactive mouse follow cursor glow - only on fine pointer desktop */}
+    <div className="fixed inset-0 pointer-events-none overflow-hidden -z-10" aria-hidden="true">
+      {/* Desktop-only subtle cursor spotlight */}
       {isPointerFine && !prefersReducedMotion && (
         <motion.div
-          className="fixed top-0 left-0 w-[420px] h-[420px] rounded-full blur-[90px] opacity-25 dark:opacity-20 light:opacity-10 pointer-events-none"
+          className="fixed top-0 left-0 w-[480px] h-[480px] rounded-full blur-[100px] pointer-events-none opacity-40"
           style={{
             x: smoothX,
             y: smoothY,
             translateX: '-50%',
             translateY: '-50%',
-            background: 'radial-gradient(circle, rgba(6,182,212,0.4) 0%, rgba(139,92,246,0.2) 50%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(79, 70, 229, 0.12) 0%, rgba(6, 182, 212, 0.08) 45%, transparent 70%)',
           }}
         />
       )}
 
-      {/* Ambient static/floating background meshes */}
-      <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-cyan-600/10 dark:bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none -z-10 animate-pulse-subtle" />
-      <div className="absolute bottom-1/3 right-1/4 w-[450px] h-[450px] bg-violet-600/10 dark:bg-violet-500/10 rounded-full blur-[140px] pointer-events-none -z-10 animate-pulse-subtle" style={{ animationDelay: '2s' }} />
+      {/* Pastel mesh-gradient blob 1 - Indigo / Violet (Top Right) */}
+      <div
+        className="absolute -top-32 -right-24 w-[620px] h-[620px] rounded-full blur-[120px] opacity-60 animate-blob pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.16) 0%, rgba(168, 85, 247, 0.1) 50%, transparent 70%)',
+        }}
+      />
+
+      {/* Pastel mesh-gradient blob 2 - Cyan / Blue (Center Left) */}
+      <div
+        className="absolute top-1/3 -left-32 w-[550px] h-[550px] rounded-full blur-[130px] opacity-50 animate-blob pointer-events-none"
+        style={{
+          animationDelay: '6s',
+          background: 'radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, rgba(59, 130, 246, 0.1) 50%, transparent 70%)',
+        }}
+      />
+
+      {/* Pastel mesh-gradient blob 3 - Soft Peach / Warm Accent (Bottom Right) */}
+      <div
+        className="absolute bottom-10 right-1/4 w-[480px] h-[480px] rounded-full blur-[120px] opacity-40 animate-blob pointer-events-none"
+        style={{
+          animationDelay: '12s',
+          background: 'radial-gradient(circle, rgba(254, 215, 170, 0.35) 0%, rgba(249, 115, 22, 0.08) 55%, transparent 75%)',
+        }}
+      />
     </div>
   );
 };

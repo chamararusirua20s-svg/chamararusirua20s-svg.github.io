@@ -63,13 +63,22 @@ export interface EducationItem {
   location: string;
   status: string;
   details: string[];
+  logo?: string;
+  shortStatus?: string;
 }
 
 export interface CertificationItem {
+  id?: string;
   title: string;
   issuer: string;
   date?: string;
   verified?: boolean;
+  image?: string;
+  credentialId?: string;
+  verificationCode?: string;
+  verificationUrl?: string;
+  type?: string;
+  orientation?: 'landscape' | 'portrait';
 }
 
 export interface AcademicReference {
