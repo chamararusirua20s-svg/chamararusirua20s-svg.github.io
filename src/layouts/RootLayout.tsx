@@ -42,6 +42,20 @@ export const RootLayout: React.FC = () => {
   const [isCVModalOpen, setIsCVModalOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [cvExists, setCvExists] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+  );
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      window.localStorage.setItem('portfolio-theme', nextTheme);
+    } catch {
+      // The theme still works for this visit if browser storage is unavailable.
+    }
+    setTheme(nextTheme);
+  };
 
   useEffect(() => {
     fetch(personalInfo.cvFileName, { method: 'HEAD' })
@@ -69,6 +83,8 @@ export const RootLayout: React.FC = () => {
       <Navbar
         onOpenCV={() => setIsCVModalOpen(true)}
         onSelectProject={(p) => setSelectedProject(p)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main className={`transition-opacity duration-500 ${isPreloaderDone ? 'opacity-100' : 'opacity-0'}`}>

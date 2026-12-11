@@ -69,7 +69,7 @@ Everything from project GitHub URLs to academic referee emails is stored in this
 ### 2. Curriculum Vitae (CV)
 Your CV PDF is placed in the project at:
 ```
-public/Chamara_Rusiru_Saumya_CV.pdf
+public/Chamara Rusiru Saumya.pdf
 ```
 Whenever you update your CV in the future, simply replace this file with your updated PDF keeping the same filename. If the file is ever moved or missing, the portfolio automatically displays a helpful setup modal so visitors never experience a broken link.
 

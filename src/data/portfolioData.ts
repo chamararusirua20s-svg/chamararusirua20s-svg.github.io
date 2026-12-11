@@ -27,7 +27,7 @@ export const personalInfo: PersonalInfo = {
   github: "https://github.com/chamararusirua20s-svg",
   linkedin: "https://www.linkedin.com/in/rusiru-saumya-aa7b96385/",
   availability: "Actively seeking Software Engineering, Full Stack Web Development, React, MERN Stack, and Mobile Developer internship opportunities.",
-  cvFileName: "/Chamara_Rusiru_Saumya_CV.pdf",
+  cvFileName: "/Chamara%20Rusiru%20Saumya.pdf",
   bio: "Information Technology undergraduate at SLIIT with practical experience in Full-Stack Web Development, Java backend systems, and Android application development gained through multiple academic and collaborative projects. Skilled in developing secure, responsive, user-friendly applications and integrating modern APIs, real-time notifications, authentication mechanisms, and relational/NoSQL databases. Eager to contribute to impactful software engineering teams and continuously evolve as a developer.",
   interests: [
     "Full-Stack Web Systems & Microservices",

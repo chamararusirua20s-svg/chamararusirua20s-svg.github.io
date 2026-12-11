@@ -65,7 +65,7 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose, fileExists })
                 <div className="flex gap-3">
                   <a
                     href={personalInfo.cvFileName}
-                    download="Chamara_Rusiru_Saumya_CV.pdf"
+                    download="Chamara Rusiru Saumya.pdf"
                     className="flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] px-4 py-3 font-bold text-white transition-all shadow-md hover:shadow-xl hover:shadow-indigo-500/20"
                   >
                     <FileText className="h-4 w-4" />
@@ -90,7 +90,7 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose, fileExists })
                     <span className="font-semibold block mb-0.5">CV File Setup Notice</span>
                     To enable immediate 1-click downloads for recruiters, place your compiled PDF in the project's public folder at:
                     <code className="block mt-1 font-mono text-[11px] text-amber-900 bg-amber-100/70 p-1.5 rounded">
-                      public/Chamara_Rusiru_Saumya_CV.pdf
+                      public/Chamara Rusiru Saumya.pdf
                     </code>
                   </div>
                 </div>

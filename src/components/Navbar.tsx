@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Sparkles, Send } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Sparkles, Send, Sun, Moon } from 'lucide-react';
 import { MagneticButton } from './MagneticButton';
 
 import { ProjectItem } from '../types';
@@ -9,6 +9,8 @@ import { ProjectItem } from '../types';
 interface NavbarProps {
   onOpenCV: () => void;
   onSelectProject?: (project: ProjectItem) => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 const navItems = [
@@ -21,7 +23,7 @@ const navItems = [
   { name: 'Contact',        path: '/contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCV, theme, onToggleTheme }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -145,8 +147,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCV }) => {
               ))}
             </nav>
 
-            {/* Action Buttons (No Theme Toggle) */}
+            {/* Action Buttons */}
             <div className="flex items-center gap-2 sm:gap-2.5">
+              <button
+                type="button"
+                onClick={onToggleTheme}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#0B1020] hover:bg-slate-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                aria-pressed={theme === 'dark'}
+                title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              >
+                {theme === 'dark' ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+              </button>
+
               {/* Let's Talk CTA */}
               <MagneticButton strength={0.3}>
                 <button
